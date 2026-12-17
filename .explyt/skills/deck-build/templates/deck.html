@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Deck title</title>
 <meta name="description" content="One sentence that says what the audience will take away.">
 <meta property="og:type" content="website">
@@ -151,7 +153,18 @@ html.at-first .progress, html.at-first .counter, html.chrome-off .progress, html
 }
 .home-link:hover, .home-link:focus-visible { opacity: 1; }
 @media (hover: none) { .home-link:not(:focus-visible) { pointer-events: none; } } /* no invisible tap target on touch screens */
-.home-link:focus-visible, .ui button:focus-visible, .ui a:focus-visible, .ov-tile:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.fs-btn {
+  position: fixed; right: 10px; top: 10px; z-index: 30; display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  color: #FFFFFF; background: rgba(14, 16, 36, .88); opacity: 0; transition: opacity .2s;
+}
+.fs-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fs-btn .fs-exit, html.is-fullscreen .fs-btn .fs-enter { display: none; }
+html.is-fullscreen .fs-btn .fs-exit { display: block; }
+.fs-btn:hover, .fs-btn:focus-visible { opacity: 1; }
+@media (hover: none) { .fs-btn { opacity: .55; } } /* no hover on touch screens: keep the button visible */
+html.chrome-off .fs-btn { display: none; }
+.fs-btn:focus-visible, .home-link:focus-visible, .ui button:focus-visible, .ui a:focus-visible, .ov-tile:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
 
 /* Overlays share one dark UI skin */
 .ui { font: 16px/1.45 var(--font-body); color: #E9EBF7; }
@@ -191,7 +204,7 @@ html.at-first .progress, html.at-first .counter, html.chrome-off .progress, html
 
 /* Presenter window (?presenter) */
 html.mode-presenter, html.mode-presenter body { background: #0E1024; }
-html.mode-presenter .deck, html.mode-presenter .progress, html.mode-presenter .counter, html.mode-presenter .home-link { display: none !important; }
+html.mode-presenter .deck, html.mode-presenter .progress, html.mode-presenter .counter, html.mode-presenter .home-link, html.mode-presenter .fs-btn { display: none !important; }
 .presenter { position: fixed; inset: 0; display: grid; grid-template-columns: 1.55fr 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 16px; padding: 16px; }
 .p-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
 .p-title { font: 800 18px/1.2 var(--font-display); color: #FFFFFF; flex: 1 1 260px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -209,7 +222,7 @@ html.mode-presenter .deck, html.mode-presenter .progress, html.mode-presenter .c
 .p-notes p { margin: 0 0 .7em; }
 
 /* Preview frames inside the presenter (?preview=N) */
-html.mode-preview .progress, html.mode-preview .counter, html.mode-preview .home-link { display: none !important; }
+html.mode-preview .progress, html.mode-preview .counter, html.mode-preview .home-link, html.mode-preview .fs-btn { display: none !important; }
 
 /* ==========================================================================
    CONTENT STYLES: type, icons, components and layouts.
@@ -399,13 +412,17 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
   .slide { position: relative; inset: auto; visibility: visible !important; opacity: 1 !important; break-after: page; page-break-after: always; break-inside: avoid; }
   .slide:last-child { break-after: auto; page-break-after: auto; }
   .js .slide [data-step] { opacity: 1 !important; visibility: visible !important; transform: none !important; }
-  .slide .notes, .progress, .counter, .home-link, .notes-drawer, .overview, .help, .blackout, .toast, .presenter { display: none !important; }
+  .slide .notes, .progress, .counter, .home-link, .fs-btn, .notes-drawer, .overview, .help, .blackout, .toast, .presenter { display: none !important; }
   html.debug .slide.has-overflow, html.debug .overflow-el { outline: none !important; }
 }
 </style>
 </head>
 <body>
 <a class="home-link" href="../../" title="Back to all presentations">&larr; All presentations</a>
+<button class="fs-btn" id="fs-btn" type="button" aria-label="Fullscreen" title="Fullscreen (F)">
+  <svg class="fs-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+  <svg class="fs-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+</button>
 
 <main class="deck" id="deck" tabindex="-1">
 <div class="stage" id="stage">
@@ -983,9 +1000,19 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
   }
   const toggleBlackout = (force) => { blackout.hidden = force !== undefined ? !force : !blackout.hidden; };
   function toggleFullscreen() {
-    const p = document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen && root.requestFullscreen();
+    const enter = root.requestFullscreen || root.webkitRequestFullscreen, exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (!enter) { toast('This browser cannot show a page in fullscreen. Add the page to the Home Screen to open it without browser bars.'); return; }
+    const p = fullscreenEl() ? exit.call(document) : enter.call(root);
     if (p && p.catch) p.catch(() => {});
   }
+  const fullscreenEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach((ev) => document.addEventListener(ev, () => {
+    const on = !!fullscreenEl();
+    root.classList.toggle('is-fullscreen', on);
+    // A phone held upright shows a 16:9 slide as a narrow strip, so fullscreen turns it to landscape where the browser allows.
+    try { if (on && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (e) {}
+  }));
+  if ($('fs-btn')) $('fs-btn').addEventListener('click', toggleFullscreen);
   function toast(text) {
     const t = document.createElement('div');
     t.className = 'toast ui'; t.setAttribute('role', 'status'); t.textContent = text;

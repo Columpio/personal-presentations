@@ -133,6 +133,8 @@ The audience and presenter windows sync both ways over `BroadcastChannel`, with 
 
 The progress bar and counter are hidden on slide 1, so the gallery thumbnail is clean. The "All presentations" link (`../../`) sits in the top-left corner and shows only on hover or keyboard focus; it is also in the help overlay.
 
+The fullscreen button sits in the top-right corner: it shows on hover or keyboard focus, and stays half-transparent on touch screens, where there is no hover and no `F` key. Fullscreen asks the browser to turn a phone to landscape. Where the browser has no page fullscreen (Safari on iPhone), the button shows a hint to add the page to the Home Screen.
+
 ## Overflow guard
 
 On load and resize the engine measures every slide and logs a console warning for any element outside the stage or clipped by its container. It never resizes anything. Open the deck with `?debug` to see the outlines. Decoration that leaves the stage on purpose gets `data-bleed`. `window.deck.checkOverflow()` returns the report.

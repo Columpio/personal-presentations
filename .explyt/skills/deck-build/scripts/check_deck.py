@@ -407,7 +407,7 @@ def run_engine_checks(context: Any, url: str, page: Any, total: int, report: Rep
         s.querySelectorAll('[data-step]').forEach((el) => { if (getComputedStyle(el).opacity !== '1') bad.push(i + 1); });
         s.querySelectorAll('.notes').forEach((n) => { if (getComputedStyle(n).display !== 'none') bad.push(i + 1); });
       });
-      const chrome = ['.progress', '.counter', '.home-link'].filter((q) => { const e = document.querySelector(q); return e && getComputedStyle(e).display !== 'none'; });
+      const chrome = ['.progress', '.counter', '.home-link', '.fs-btn'].filter((q) => { const e = document.querySelector(q); return e && getComputedStyle(e).display !== 'none'; });
       return { bad: [...new Set(bad)], chrome };
     }""")
     pages = None
