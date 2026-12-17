@@ -31,18 +31,24 @@
 #i-resist .cards blockquote { font-size: 32px; line-height: 1.3; }
 #i-resist mark { white-space: nowrap; }
 
-/* i-calling: the funnel (Mt 22:14, Rom 1:18-19) on the left, Peter in Mt 16:17 and 16:23 on the right */
-#i-calling .calling { flex: 1; min-height: 0; display: grid; grid-template-columns: 760px 1fr; gap: 72px; align-items: center; padding-bottom: 12px; }
-#i-calling .forkflow svg { width: 760px; }
+/* i-calling: a compact funnel beside two paired examples of a call refused */
+#i-calling .calling { flex: 1; min-height: 0; display: grid; grid-template-columns: 520px 1fr; gap: 48px; align-items: center; }
+#i-calling .forkflow { margin: 0; }
+#i-calling .forkflow svg { width: 520px; }
 #i-calling .forkflow .box, #i-calling .forkflow .sh { stroke-linejoin: round; }
 #i-calling .forkflow .sh { stroke: var(--c, var(--ink)); stroke-width: 3; }
-#i-calling .big { font: 800 38px var(--font-body); }
-#i-calling .forkflow .lbl { font-size: 28px; }
-#i-calling .peter { display: flex; flex-direction: column; gap: 14px; }
-#i-calling .peter .card { padding: 26px 32px; gap: 16px; }
-#i-calling .then { display: flex; align-items: center; gap: 14px; padding-left: 32px; font: 700 var(--fs-label)/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
-#i-calling .then svg { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-#i-calling .note { margin-top: 14px; font-size: 34px; }
+#i-calling .forkflow text { font-size: 28px; }
+#i-calling .big { font: 800 34px var(--font-body); }
+#i-calling .forkflow .lbl { font-size: 24px; }
+#i-calling .forkflow figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; margin-top: 12px; font-size: 24px; }
+#i-calling .examples { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+#i-calling .example { display: flex; flex-direction: column; gap: 12px; }
+#i-calling .example-name { margin: 0 0 2px; }
+#i-calling .example .card { padding: 20px 24px; gap: 12px; }
+#i-calling .example blockquote { font-size: 28px; line-height: 1.24; }
+#i-calling .then { display: flex; align-items: center; gap: 12px; min-height: 34px; padding-left: 24px; font: 700 24px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+#i-calling .then svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#i-calling .example-caption { margin-top: 2px; padding: 16px 20px; font-size: 28px; line-height: 1.22; font-weight: 700; }
 #i-calling mark { white-space: nowrap; }
 
 /* i-two-calls: nested rings (many hear, the elect come) with a leader from each ring to its card */
@@ -65,10 +71,13 @@
 #i-two-calls .note .chip { flex: none; align-self: center; }
 
 /* i-calvinist: three rows of Jn 6:37-45; the readings are sized to their text and sit on the connector line */
-#i-calvinist .readings { gap: 26px; }
-#i-calvinist .readings-head, #i-calvinist .readings .row { grid-template-columns: 1fr 560px 1fr; }
-#i-calvinist .readings .row > * { padding: 16px 30px; font-size: 32px; }
+#i-calvinist .readings { gap: 8px; }
+#i-calvinist .readings-head, #i-calvinist .readings .row { grid-template-columns: 1fr 540px 1.08fr; }
+#i-calvinist .readings .row > * { padding: 12px 26px; font-size: 30px; }
 #i-calvinist .readings .row > p { align-self: center; }
-#i-calvinist .readings .text { padding-top: 28px; font-size: 28px; gap: 4px; }
+#i-calvinist .readings .text { padding-top: 24px; font-size: 28px; gap: 4px; }
 #i-calvinist .readings .text q { display: block; }
+#i-calvinist .judas-reply { border: var(--border-w) solid var(--ink); border-radius: 20px; background: var(--teal-tint); box-shadow: 6px 6px 0 var(--teal); font-size: 28px; line-height: 1.22; }
+#i-calvinist .judas-reply q { font-weight: 600; }
+#i-calvinist .judas-reply .chip { margin-right: 10px; }
 #i-calvinist mark { white-space: nowrap; }

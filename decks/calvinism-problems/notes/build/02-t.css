@@ -40,7 +40,8 @@
 #t-covenants .pillar::after { content: ""; position: absolute; bottom: -34px; left: calc(50% - 70px); width: 140px; height: 16px; border-radius: 8px; background: var(--ink); }
 #t-covenants .pillar span { position: relative; padding: 10px 14px; border: var(--border-w) solid var(--ink); border-radius: 999px; background: #FFFFFF; font: 700 28px/1 var(--font-body); }
 /* t-calvinist-texts: four proof texts (2x2) -> the model's reply -> the question that stays open */
-#t-calvinist-texts { gap: 64px; }
+#t-calvinist-texts { gap: 32px; }
+#t-calvinist-texts h2 { font-size: 54px; max-width: 1680px; }
 #t-calvinist-texts .stack { gap: 34px; }
 #t-calvinist-texts .reply { display: grid; grid-template-columns: 1fr 76px 500px; align-items: stretch; }
 #t-calvinist-texts .texts { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 36px; }

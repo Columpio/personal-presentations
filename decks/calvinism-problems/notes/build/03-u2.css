@@ -1,6 +1,6 @@
 /* u-almighty: the Calvinist argument as a chain, then the same "God sustains it" move applied to immortality and to freedom; four type sizes: 54 / 32 / 28 / 24 */
-#u-almighty { gap: 50px; }
-#u-almighty .stack { gap: 30px; }
+#u-almighty { gap: 44px; }
+#u-almighty .stack { gap: 22px; }
 #u-almighty .argument { position: relative; }
 #u-almighty .argument .chip { position: absolute; z-index: 1; left: 28px; top: -27px; padding: 8px 16px; }
 #u-almighty .chain { flex-wrap: nowrap; justify-content: space-between; gap: 20px 40px; padding-right: 5px; }
@@ -8,17 +8,23 @@
 #u-almighty .chain > li + li::before { left: -39px; }
 #u-almighty .chain b { font: inherit; font-weight: 800; }
 #u-almighty .versus { grid-template-columns: 1fr 170px 1fr; }
-#u-almighty .versus .card { min-width: 0; min-height: 0; justify-content: flex-start; gap: 16px; padding: 26px 32px; }
+#u-almighty .versus .card { min-width: 0; min-height: 0; justify-content: flex-start; gap: 12px; padding: 20px 32px 22px; }
 #u-almighty .hold { display: flex; align-items: center; gap: 14px; font: 700 28px/1.1 var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
 #u-almighty .hold svg { width: 58px; height: 58px; flex: none; }
 #u-almighty .hold .who { fill: var(--ink); stroke: var(--ink); stroke-width: 3; }
 #u-almighty .hold .ico { fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-#u-almighty .hold i { font: 700 32px/1 var(--font-body); }
+#u-almighty .hold .arw { display: grid; place-items: center; }
+#u-almighty .hold .arw svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 #u-almighty .hold b { padding: 12px 18px; border: var(--border-w) solid var(--ink); border-radius: 999px; background: var(--c-tint); color: var(--ink); font-weight: 700; }
 #u-almighty .refs { display: flex; align-items: center; gap: 16px; font-size: 28px; line-height: 1.25; font-weight: 600; }
 #u-almighty .refs .chip { align-self: center; flex: none; }
-#u-almighty .verdict { margin-top: auto; padding-top: 18px; border-top: var(--border-w) solid var(--ink); font-size: 28px; line-height: 1.3; font-weight: 600; color: var(--ruby-ink); }
-#u-almighty .note { display: flex; align-items: center; gap: 20px; font-size: 32px; font-weight: 700; }
+/* the Calvinist rejoinder (plum) and the author's answer (teal) inside the teal card */
+#u-almighty .exchange { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 12px; border-top: var(--border-w) solid var(--ink); }
+#u-almighty .exchange p { font-size: 28px; line-height: 1.28; }
+#u-almighty .exchange .objection { color: var(--plum-ink); font-weight: 500; }
+#u-almighty .exchange .objection b { font-weight: 800; }
+#u-almighty .exchange .reply { font-weight: 600; }
+#u-almighty .note { display: flex; align-items: center; gap: 20px; padding-top: 14px; padding-bottom: 14px; font-size: 32px; font-weight: 700; }
 #u-almighty .note .chip { align-self: center; flex: none; }
 
 /* u-calvin-decree: the quote and Calvin's own qualification left; right, both as a chain (God decreed -> Adam fell -> the guilt is man's) that ends in the question */

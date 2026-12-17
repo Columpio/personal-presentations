@@ -1,7 +1,7 @@
 /* p-can-fall: the strongest text large on the left, two more stacked on the right */
 #p-can-fall .fall { flex: none; display: grid; grid-template-columns: 1fr 1.12fr; gap: 40px 52px; }
 #p-can-fall .fall .verse.big { grid-row: span 2; justify-content: center; gap: var(--gap-m); }
-#p-can-fall .fall .verse.big figcaption { margin-top: 0; }
+#p-can-fall .fall .verse.big figcaption { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 0; }
 #p-can-fall .fall .verse:not(.big) blockquote { font-size: 34px; }
 
 /* p-keep: three stations alternate above and below a road that ends at a chequered finish line */
@@ -71,9 +71,17 @@
 #p-calvinist .readings .row > * { font-size: 30px; }
 #p-calvinist .readings mark { white-space: nowrap; }
 
-/* p-regain (redrawn): a root line, a living branch, a broken one and the same branch grafted back */
-#p-regain .stack { gap: 28px; }
-#p-regain .olive { flex: none; margin: 0; display: grid; gap: 22px; }
+/* p-regain: the Heb 6 tension and its reply above the grafted olive branch */
+#p-regain .stack { gap: 24px; }
+#p-regain .regain { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+#p-regain .reconcile { display: grid; grid-template-columns: 1fr 1.12fr; gap: 36px; align-items: stretch; }
+#p-regain .clash-line, #p-regain .mine-line { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 28px 30px 24px; border: var(--border-w) solid var(--ink); border-radius: 22px; font-size: 30px; line-height: 1.25; font-weight: 500; }
+#p-regain .clash-line { background: #FFFFFF; box-shadow: 7px 7px 0 var(--ruby); }
+#p-regain .clash-line > .chip { position: absolute; left: 26px; top: -25px; background: #FFFFFF; }
+#p-regain .mine-line { padding-top: 42px; background: var(--c-tint); box-shadow: 7px 7px 0 var(--c); }
+#p-regain .mine-line > .chip { position: absolute; left: 26px; top: -25px; }
+#p-regain .reconcile-refs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 24px; }
+#p-regain .olive { flex: none; margin: 0; display: grid; gap: 14px; }
 #p-regain .olive svg { display: block; width: 100%; height: auto; overflow: visible; }
 #p-regain .olive .trunk, #p-regain .olive .branch { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
 #p-regain .olive .trunk { stroke-width: 26; }
@@ -89,7 +97,7 @@
 #p-regain .olive .label { font: 700 32px var(--font-body); fill: var(--ink); text-anchor: middle; }
 #p-regain .olive .mine-label { fill: var(--teal-ink); }
 #p-regain .olive .clash-label { fill: var(--ruby-ink); }
-#p-regain .olive figcaption { display: flex; gap: 16px; align-items: center; justify-content: center; }
+#p-regain .olive figcaption { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: center; }
 
 /* p-not-of-us: three Calvinist answers as plum cards; under them the open question and, under the third, the author's existing reply */
 #p-not-of-us .answers { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); align-content: center; gap: 48px 44px; }
