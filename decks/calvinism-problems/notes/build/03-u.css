@@ -20,7 +20,12 @@
 
 /* u-foreknow-covenant: each lane opens with its tag and references, defines the same word ("word = meaning" on a tinted plate), then gives its ground */
 /* lanes size to their content and sit on the arrow line, so the short thesis has no void inside */
-#u-foreknow-covenant .lanes { grid-template-columns: 1fr 56px 1.3fr 56px 1fr; align-items: center; }
+#u-foreknow-covenant .lanes { grid-template-columns: .86fr 48px 1.14fr 48px 1.2fr; align-items: center; }
+/* the reply lane carries two texts, so it is set tighter than the other two */
+#u-foreknow-covenant .lane.rebuttal { padding: 26px 32px 26px; gap: 18px; }
+#u-foreknow-covenant .lane.rebuttal .eq { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 16px 22px; }
+#u-foreknow-covenant .lane.rebuttal .eq b[lang="el"] { font-size: 40px; }
+#u-foreknow-covenant .lane.rebuttal > p.said { font-size: 34px; line-height: 1.24; }
 #u-foreknow-covenant .lane { min-height: 0; padding: 36px 36px 40px; gap: 30px; }
 #u-foreknow-covenant .eq { display: flex; flex-direction: column; gap: 10px; padding: 26px 24px; border: var(--border-w) solid var(--ink); border-radius: 20px; background: var(--c-tint); font: 800 33px/1.14 var(--font-display); letter-spacing: -.02em; }
 #u-foreknow-covenant .eq .nw { white-space: nowrap; }
@@ -30,10 +35,12 @@
 #u-foreknow-covenant .eq b[lang="el"] { font: 700 52px/1 var(--font-body); letter-spacing: 0; }
 #u-foreknow-covenant .lane > p:not(.eq) { font-size: 36px; line-height: 1.32; text-wrap: pretty; }
 #u-foreknow-covenant .lane > p.said { font-size: 42px; line-height: 1.28; font-weight: 600; }
+#u-foreknow-covenant .lane > p.same-verb { display: grid; gap: 10px; justify-items: start; padding-top: 14px; border-top: var(--border-w) dashed var(--ink); font-size: 28px; line-height: 1.24; }
+#u-foreknow-covenant .same-verb b[lang="el"] { font-weight: 700; }
 #u-foreknow-covenant .lane .refs { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 #u-foreknow-covenant .lane .refs > * { align-self: center; }
 /* pointer to the slide that answers the second half of the objection */
-#u-foreknow-covenant .lane > p.next { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 20px; border-top: var(--border-w) solid var(--ink); font-size: 28px; line-height: 1.2; font-weight: 700; color: var(--c-ink); }
+#u-foreknow-covenant .lane > p.next { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 12px; border-top: var(--border-w) solid var(--ink); font-size: 28px; line-height: 1.2; font-weight: 700; color: var(--c-ink); }
 #u-foreknow-covenant .next svg { width: 36px; height: 36px; flex: none; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
 /* u-esau-choice: God's word before the birth as a band on top; under it a rail of Esau's own choices in the order of the story */

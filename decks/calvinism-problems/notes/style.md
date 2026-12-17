@@ -235,6 +235,22 @@ Reserved for the whole deck (the "who acts" markers in diagrams, not bullets): `
 | crown | diagram marker «действует Бог» (all diagrams) |
 | user-round | diagram marker «действует человек» (all diagrams) |
 | arrow-right | `.lane-arrow` (all `l-debate` slides) |
+| split, fence, scale, route | `common-ground` |
+| umbrella, megaphone, lock-open, hand-heart, graduation-cap | `four-graces` |
+| award, gift | `t-claim` |
+| scroll-text | `t-covenants` |
+| heart | `t-calvinist-texts` |
+| book-open | `u-foreknowledge` |
+| door-open, house, compass | `u-offered-choice` |
+| frame, feather, git-fork | `u-romans-9` |
+| gavel | `u-calvin-decree` |
+| church, life-buoy, heart-handshake, sunrise | `l-whole-world` |
+| door-closed, vote, corner-down-left | `i-resist` |
+| milestone | `p-keep` |
+| shield | `p-not-of-us` |
+| baby | `q-infants` |
+
+Icons taken outside the pools above: `umbrella`, `lock-open`, `award`, `gift`, `house`, `vote`. `check_deck.py` reports a repeated icon, so the registry is a convenience, not the guard.
 
 ## 8. Do not
 

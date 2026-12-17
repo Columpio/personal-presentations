@@ -39,18 +39,23 @@
 #three-schemes .note .chip, #order-of-salvation .note .chip { vertical-align: middle; margin-right: 14px; }
 
 /* four-graces: four cards in a row with the human choice between the second and the third; every step is joined by a drawn arrow */
-#four-graces .graces { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 47px minmax(0, 1fr) 47px 216px 38px minmax(0, 1fr) 47px minmax(0, 1fr); align-items: stretch; align-content: center; }
+#four-graces .graces { flex: 1; min-height: 0; display: grid; grid-template-columns: 240px 40px 292px 40px minmax(0, 1fr) 40px 280px; align-items: stretch; align-content: center; }
+/* the saving grace spans the human choice: it opens the heart before the choice and gives faith after it */
+#four-graces .saving { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 30px 186px 30px minmax(0, 1fr); align-items: stretch; padding: 62px 16px 18px; border: var(--border-w) dashed var(--c); border-radius: 28px; background: var(--c-tint); }
+#four-graces .saving-name { position: absolute; left: 20px; top: 16px; font: 800 28px/1.1 var(--font-display); color: var(--c-ink); }
+#four-graces .saving .card { min-height: 0; background: #FFFFFF; }
+#four-graces .refs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
 #four-graces .card { min-height: 400px; padding: 30px 20px; gap: 18px; align-content: start; }
 #four-graces .card > svg.icon { width: 92px; height: 92px; padding: 20px; border-radius: 24px; border: var(--border-w) solid var(--ink); background: var(--c-tint, var(--paper-2)); color: var(--c-ink, var(--ink)); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-#four-graces .card h3 { font-size: 28px; }
-#four-graces .card p { font-size: 29px; line-height: 1.26; text-wrap: pretty; }
+#four-graces .card h3 { font-size: 26px; }
+#four-graces .card p { font-size: 28px; line-height: 1.26; text-wrap: pretty; }
 /* the arrow of .forkflow (4px ink shaft, filled tip), 3px clear of the box it points at; a card's 9px shadow fills the left of its gap */
 #four-graces .step { display: grid; align-items: center; justify-items: end; padding-right: 3px; }
 #four-graces .step svg { display: block; width: 32px; height: 20px; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
 #four-graces .step .tip { fill: var(--ink); stroke: none; }
-#four-graces .choice { display: grid; justify-items: center; align-content: center; gap: 14px; padding: 34px 10px 38px; border: var(--border-w) solid var(--ink); border-radius: 60px; background: var(--c-tint); text-align: center; box-shadow: 0 9px 0 var(--c); }
+#four-graces .choice { display: grid; justify-items: center; align-content: center; gap: 14px; padding: 34px 8px 38px; background: var(--sun-tint, var(--c-tint)); border: var(--border-w) solid var(--ink); border-radius: 60px; background: var(--c-tint); text-align: center; box-shadow: 0 9px 0 var(--c); }
 #four-graces .choice svg { width: 64px; height: 64px; padding: 12px; border-radius: 50%; border: var(--border-w) solid var(--ink); background: #FFFFFF; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-#four-graces .choice b { font: 700 28px/1.15 var(--font-display); color: var(--ink); }
+#four-graces .choice b { font: 700 26px/1.15 var(--font-display); color: var(--ink); }
 #four-graces .choice span { font-size: 28px; line-height: 1.2; color: var(--ink); text-wrap: balance; }
 
 #three-schemes .note { padding-top: 16px; padding-bottom: 16px; }

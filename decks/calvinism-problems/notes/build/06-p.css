@@ -100,17 +100,18 @@
 #p-regain .olive figcaption { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: center; }
 
 /* p-not-of-us: three Calvinist answers as plum cards; under them the open question and, under the third, the author's existing reply */
-#p-not-of-us .answers { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); align-content: center; gap: 48px 44px; }
-#p-not-of-us .answers .card { padding: 32px 34px 30px; gap: 20px; }
-#p-not-of-us .answers blockquote { font-size: 40px; line-height: 1.3; }
-#p-not-of-us .answers h3 { margin-top: auto; padding-top: 24px; border-top: var(--border-w) solid var(--ink); font-size: 32px; line-height: 1.2; }
-#p-not-of-us .means svg.icon { width: 84px; height: 84px; padding: 17px; border: var(--border-w) solid var(--ink); border-radius: 22px; background: var(--c-tint); color: var(--c-ink); }
-#p-not-of-us .means p { font-size: 40px; line-height: 1.3; font-weight: 500; text-wrap: pretty; }
-#p-not-of-us .note { grid-column: span 2; display: flex; align-items: center; gap: 22px; font-size: 32px; }
+#p-not-of-us .answers { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); align-content: center; gap: 32px 44px; }
+#p-not-of-us .answers .card { padding: 22px 30px 22px; gap: 14px; }
+#p-not-of-us .answers blockquote { font-size: 32px; line-height: 1.28; }
+#p-not-of-us .answers h3 { margin-top: auto; padding-top: 18px; border-top: var(--border-w) solid var(--ink); font-size: 30px; line-height: 1.2; }
+#p-not-of-us .means svg.icon { width: 64px; height: 64px; padding: 12px; border: var(--border-w) solid var(--ink); border-radius: 22px; background: var(--c-tint); color: var(--c-ink); }
+#p-not-of-us .means p { font-size: 32px; line-height: 1.28; font-weight: 500; text-wrap: pretty; }
+#p-not-of-us .note { grid-column: 1 / -1; margin-top: -12px; display: flex; align-items: center; gap: 22px; padding-block: 16px; font-size: 30px; }
 #p-not-of-us .note .chip { align-self: center; flex: none; }
-#p-not-of-us .reply { position: relative; align-content: center; padding: 30px 28px 18px; border: var(--border-w) solid var(--ink); border-radius: 20px; background: var(--c-tint); box-shadow: 6px 6px 0 var(--c); font-size: 32px; line-height: 1.3; font-weight: 500; text-wrap: pretty; }
-#p-not-of-us .reply::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: 48px; border-left: var(--border-w) solid var(--ink); }
-#p-not-of-us .reply .chip { position: absolute; left: 24px; top: -25px; padding: 8px 16px; }
+#p-not-of-us .reply { position: relative; align-content: center; padding: 30px 28px 18px; border: var(--border-w) solid var(--ink); border-radius: 20px; background: var(--c-tint); box-shadow: 6px 6px 0 var(--c); font-size: 30px; line-height: 1.3; font-weight: 500; text-wrap: pretty; }
+#p-not-of-us .reply .chip.ref { vertical-align: middle; }
+#p-not-of-us .reply::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: 32px; border-left: var(--border-w) solid var(--ink); }
+#p-not-of-us .reply .chip.mine { position: absolute; left: 24px; top: -25px; padding: 8px 16px; }
 
 /* p-assurance: Augustine's sentence large on the left; the claim and the chapter title beside it; the open question below */
 #p-assurance .stack { gap: 36px; }
