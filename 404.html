@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Presentations</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='22' height='15' rx='3' fill='%2312b886' transform='rotate(-10 14 16)'/%3E%3Crect x='7' y='8' width='22' height='15' rx='3' fill='%23e5307e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Onest:wght@400;500;700&family=Unbounded:wght@500;700;800&display=swap">
+  <!-- GitHub Pages serves this file for any missing path, so asset and link URLs
+       are resolved against the site root found below, not the requested URL. -->
+  <script>
+    (function () {
+      var parts = location.pathname.split("/");
+      // A project site lives under /<repo>/; a user site or local server lives at /.
+      var root = location.hostname.endsWith(".github.io") && parts.length > 2 && parts[1] ? "/" + parts[1] + "/" : "/";
+      var base = document.createElement("base");
+      base.href = root;
+      document.head.appendChild(base);
+    })();
+  </script>
+  <link rel="stylesheet" href="site/gallery.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead__text">
+      <p class="wordmark" aria-hidden="true">Presentations</p>
+    </div>
+  </header>
+  <main id="main">
+    <div class="state state--error">
+      <div class="state__art" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h1 class="state__title">This page does not exist</h1>
+      <p>The deck may have been renamed or removed. All presentations are listed in the gallery.</p>
+      <a class="button" href="./">Open the gallery</a>
+    </div>
+  </main>
+  <footer class="footer">
+    <p>Yurii Kostyukov</p>
+  </footer>
+</body>
+</html>

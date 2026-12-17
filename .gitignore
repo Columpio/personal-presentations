@@ -1,0 +1,34 @@
+# Assembled site (python tools/assemble_site.py)
+_site/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Original source files of decks (ODP, PPTX, recordings) stay local only
+decks/*/source/
+# Import extractions are full copies of the source, so they stay local too
+decks/*/notes/import/
+
+# Agent working files
+.tasks/
+.explyt/tmp-workflows/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~

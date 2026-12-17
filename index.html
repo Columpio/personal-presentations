@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presentations</title>
+  <meta name="description" content="Slide decks from talks, expert discussions and lighter sessions by Yurii Kostyukov.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f3fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131129" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='22' height='15' rx='3' fill='%2312b886' transform='rotate(-10 14 16)'/%3E%3Crect x='7' y='8' width='22' height='15' rx='3' fill='%23e5307e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Onest:wght@400;500;700&family=Unbounded:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="site/gallery.css">
+  <script src="site/gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to decks</a>
+
+  <header class="masthead">
+    <div class="masthead__text">
+      <h1 class="wordmark">Presentations</h1>
+      <p class="masthead__lede">Slides from talks, expert discussions and lighter sessions.</p>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <div class="fan__card fan__card--1" data-mode="discussion"></div>
+      <div class="fan__card fan__card--2" data-mode="chill"></div>
+      <div class="fan__card fan__card--3" data-mode="talk"></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="controls" aria-label="Search and filters" hidden>
+      <div class="controls__bar">
+        <div class="search">
+          <label class="visually-hidden" for="search">Search decks</label>
+          <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <input id="search" class="search__input" type="search" placeholder="Search titles, descriptions, tags" autocomplete="off" spellcheck="false" aria-describedby="search-hint">
+          <kbd class="search__kbd" id="search-hint" aria-label="Press slash to search">/</kbd>
+        </div>
+        <div class="sort">
+          <label class="sort__label" for="sort">Sort</label>
+          <select id="sort" class="sort__select">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="title">Title A–Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="filters">
+        <div class="filter-group" role="group" aria-labelledby="filter-mode-label" data-group="mode">
+          <span class="filter-group__label" id="filter-mode-label">Mode</span>
+          <div class="chips"></div>
+        </div>
+        <div class="filter-group" role="group" aria-labelledby="filter-lang-label" data-group="lang">
+          <span class="filter-group__label" id="filter-lang-label">Language</span>
+          <div class="chips"></div>
+        </div>
+        <div class="filter-group" role="group" aria-labelledby="filter-tag-label" data-group="tag">
+          <span class="filter-group__label" id="filter-tag-label">Tags</span>
+          <div class="chips"></div>
+        </div>
+      </div>
+      <div class="status-row">
+        <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+        <div class="status-row__actions">
+          <span class="drafts-note" hidden>Drafts visible</span>
+          <button type="button" class="link-button" id="reset-top" hidden>Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="results" aria-label="Decks" tabindex="-1">
+      <div class="state state--loading" role="status">
+        <span class="state__spinner" aria-hidden="true"></span>
+        <p>Loading decks…</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Yurii Kostyukov</p>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This gallery needs JavaScript to list the decks. Each deck lives at <code>decks/&lt;name&gt;/</code>.</p>
+  </noscript>
+</body>
+</html>
