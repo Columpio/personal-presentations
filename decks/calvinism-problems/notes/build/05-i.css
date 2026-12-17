@@ -1,3 +1,24 @@
+/* sec-i: Unbounded's "I" is a bare bar, so this divider draws the letter with serifs on a tile like the title acrostic */
+#sec-i .section-no { position: relative; width: 300px; height: 300px; border: var(--border-w) solid var(--ink); border-radius: var(--radius-l); background: #FFFFFF; box-shadow: 14px 14px 0 var(--plum); transform: rotate(-3deg); font-size: var(--fs-label); color: transparent; text-shadow: none; }
+#sec-i .section-no::before, #sec-i .section-no::after { content: ""; position: absolute; left: 50%; background: var(--plum-ink); }
+#sec-i .section-no::before { top: 56px; bottom: 56px; width: 58px; margin-left: -29px; }
+#sec-i .section-no::after { top: 56px; width: 156px; height: 40px; margin-left: -78px; box-shadow: 0 142px 0 var(--plum-ink); }
+
+/* i-two-wills: the Calvinist distinction as two plum cards, each ending in what happens to that will */
+#i-two-wills .stack { gap: 44px; }
+#i-two-wills .card { padding: 34px 40px 30px; gap: 22px; }
+#i-two-wills .card h3 { font-size: 40px; }
+#i-two-wills .def { font-size: 34px; line-height: 1.25; font-weight: 600; }
+#i-two-wills .cite { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: center; font-size: 34px; line-height: 1.25; font-weight: 500; }
+#i-two-wills .cite .chip { justify-self: start; }
+#i-two-wills .def + .cite:has(+ .verdict) { margin-block: auto; }
+#i-two-wills .verdict { display: flex; align-items: center; gap: 24px; margin-top: auto; padding-top: 24px; border-top: var(--border-w) solid var(--ink); font-size: 34px; line-height: 1.2; font-weight: 700; }
+#i-two-wills .verdict svg { flex: none; width: 120px; height: 48px; fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+#i-two-wills .verdict .wall { stroke-width: 9; }
+#i-two-wills .verdict .goal { fill: var(--plum); stroke-width: 3; }
+#i-two-wills .note { display: flex; align-items: center; gap: 24px; font-size: 34px; }
+#i-two-wills .note .chip { flex: none; align-self: center; }
+
 /* i-resist: the two halves of Mt 23:37 as the contradiction panel, three more texts below */
 #i-resist .stack { gap: 44px; }
 #i-resist .versus .card { min-height: 0; justify-content: center; gap: 20px; padding: 32px 38px; }
@@ -24,10 +45,30 @@
 #i-calling .note { margin-top: 14px; font-size: 34px; }
 #i-calling mark { white-space: nowrap; }
 
-/* i-calvinist: three rows of Jn 6:37-45, larger than the default readings because there are only three */
-#i-calvinist .readings { gap: 20px; }
+/* i-two-calls: nested rings (many hear, the elect come) with a leader from each ring to its card */
+#i-two-calls .stack { gap: 44px; }
+#i-two-calls .calls { display: grid; grid-template-columns: 560px 1fr; grid-template-rows: 216px 216px; gap: 32px 0; }
+#i-two-calls .forkflow { grid-row: 1 / span 2; }
+#i-two-calls .forkflow svg { width: 560px; }
+#i-two-calls .ring { font: 800 32px var(--font-body); }
+#i-two-calls .inner { fill: #FFFFFF; }
+#i-two-calls .inner-sh { fill: var(--ink); }
+#i-two-calls .many circle { fill: #FFFFFF; stroke: var(--ink); stroke-width: 3; }
+#i-two-calls .few circle { fill: var(--plum); stroke: var(--ink); stroke-width: 3; }
+#i-two-calls .pin { fill: var(--ink); }
+#i-two-calls .card { justify-content: center; padding: 22px 36px; gap: 12px; }
+#i-two-calls .card h3 { font-size: 40px; }
+#i-two-calls .card p { font-size: 32px; line-height: 1.25; font-weight: 500; }
+#i-two-calls .refs { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 4px; }
+#i-two-calls .refs q { margin-left: 8px; font-weight: 600; }
+#i-two-calls .note { display: flex; align-items: center; gap: 24px; font-size: 32px; }
+#i-two-calls .note .chip { flex: none; align-self: center; }
+
+/* i-calvinist: three rows of Jn 6:37-45; the readings are sized to their text and sit on the connector line */
+#i-calvinist .readings { gap: 26px; }
 #i-calvinist .readings-head, #i-calvinist .readings .row { grid-template-columns: 1fr 560px 1fr; }
-#i-calvinist .readings .row > * { padding: 12px 30px; font-size: 32px; }
-#i-calvinist .readings .text { padding-top: 26px; font-size: 30px; gap: 4px; }
+#i-calvinist .readings .row > * { padding: 16px 30px; font-size: 32px; }
+#i-calvinist .readings .row > p { align-self: center; }
+#i-calvinist .readings .text { padding-top: 28px; font-size: 28px; gap: 4px; }
 #i-calvinist .readings .text q { display: block; }
 #i-calvinist mark { white-space: nowrap; }

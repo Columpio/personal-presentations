@@ -21,4 +21,11 @@
 
 ## Decisions and open questions
 - 2026-12-12: owner chose slug `calvinism-problems`, public repo, source files kept local only, option (b) for the meeting-reply slides, the hard-verses slide becomes the final open-questions section, Miro visual to be redrawn in HTML, handbook format without speaker notes.
+- 2026-12-17, after the first review (owner's answers):
+  - Rom 9:11–13: the context of Rom 9–11 is the election of whole peoples, not the salvation of individuals (not all Israel is saved though the whole people is chosen so that Christ comes through it). God foreknew who would accept salvation and Himself distributed souls in history; He composed the covenant line to Christ of those who would keep the Good News. The line went through the younger son, not the firstborn: not by merit; likewise mostly through Gentiles in the NT.
+  - T: reframe the Calvinist claim as "the decisive factor is in man if acceptance is not itself given" (Eph 2:8, 1 Cor 4:7).
+  - Add: the compatibilist third option on the Adam slide (with the verified Bavinck line), Calvin's own qualification after III.23.8, the two-wills and two-calls slides, the "they were not of us" slide (1 John 2:19), 1 Pet 1:20 as an argument on πρόγνωσις (pending owner's confirmation of the wording), a slide on Esau's choices from the owner's Genesis lessons (Gen 25:23, 25:34, Heb 12:16, Gen 27:41, 36:2).
+  - 1 Cor 15:22: all will rise, some to condemnation (the second death), others to life with Christ.
+  - Augustine slide: reframe (he is a witness that nobody knows he is elect, not an opponent of assurance of faith).
+  - Still open with the owner: labels of the three Miro schemes; Heb 6 vs Rom 11:23; "choice" vs "faith" and the order acceptance → new birth; conservatio vs freedom; his replies to the two wills, the two calls and 1 John 2:19; minor points (Owen's trilemma, John 17:9, Judas, Peter, T texts, "pietism", the unevangelised, infants, "Adam's example").
 - 2026-12-12: owner: skip the Zoom recordings (deleted on Zoom); yes to a full T section built from the usual Calvinist starting texts and to the Calvin III.23.8 slide; the deck is not shortened; add the Calvinism problems from the Bavinck notes.

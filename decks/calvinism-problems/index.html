@@ -11,10 +11,10 @@
 <meta property="og:image" content="preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#241F31">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161A33'/%3E%3Ccircle cx='38' cy='26' r='16' fill='%23FF4FA3'/%3E%3Ccircle cx='26' cy='40' r='14' fill='%23FFD23F' fill-opacity='.85'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241F31'/%3E%3Ccircle cx='38' cy='26' r='16' fill='%23E0455B'/%3E%3Ccircle cx='26' cy='40' r='14' fill='%23F7B32B' fill-opacity='.85'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Golos+Text:wght@400;500;600;700;800&display=swap">
 <style>
 /* ==========================================================================
    DESIGN TOKENS: restyle the whole deck by editing this block.
@@ -23,7 +23,7 @@
 :root {
   /* Spot-colour palette ("risograph": bright inks that overprint on cool paper) */
   --paper: #FFFFFF;
-  --paper-2: #F1EBF7;
+  --paper-2: #F3EFE6;   /* neutral surfaces: warm, so they never read as the plum (Calvinist) tint */
   --ink: #241F31;
   --ink-2: #5A546B;
   --pink: #E0455B;   --pink-ink: #B42335;   --pink-tint: #FDE8EB;
@@ -387,12 +387,14 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 /* Chain: pills joined by arrows. <ol class="chain"><li>; a stance class on a pill colours it; .chain.map = letter tiles */
 .chain { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 60px; }
 .chain > li { position: relative; padding: 14px 26px; border: var(--border-w) solid var(--ink); border-radius: 999px; background: var(--c-tint, #FFFFFF); font-size: var(--fs-body); line-height: 1.2; font-weight: 600; }
-.chain > li + li::before { content: "\2192"; position: absolute; left: -51px; top: 50%; transform: translateY(-50%); font: 700 38px/1 var(--font-body); color: var(--ink); }
+/* The arrow is drawn like .forkflow .arrow: a 4px ink shaft and a filled tip. It ends 6px before the pill; `left` sets where it starts. */
+.chain > li + li::before { content: ""; position: absolute; left: -51px; right: calc(100% + 9px); top: 50%; height: var(--tip, 20px); transform: translateY(-50%); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M0 0 10 5 0 10z' fill='%23241F31'/%3E%3C/svg%3E") right center / var(--tip, 20px) var(--tip, 20px) no-repeat, linear-gradient(var(--ink), var(--ink)) left center / calc(100% - var(--tip, 20px) + 2px) 4px no-repeat; }
 .chain b { font: 800 1em/1 var(--font-display); color: var(--c-ink, var(--ink)); }
-.chain.map { flex-wrap: nowrap; align-items: stretch; gap: 36px; }
-.chain.map > li { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 34px 2px 28px; border-radius: var(--radius-m); box-shadow: 6px 6px 0 var(--c, var(--ink)); font-size: var(--fs-label); text-align: center; }
+.chain.map { flex-wrap: nowrap; align-items: stretch; gap: 32px; }
+.chain.map > li { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 34px 8px 28px; border-radius: var(--radius-m); box-shadow: 6px 6px 0 var(--c, var(--ink)); font-size: var(--fs-small); text-align: center; }
 .chain.map b { font-size: 112px; }
-.chain.map > li + li::before { left: -36px; font-size: 28px; }
+/* starts 2px after the previous tile's 6px shadow */
+.chain.map > li + li::before { left: -24px; right: calc(100% + 5px); --tip: 14px; }
 
 /* Two readings of one text: the Calvinist reading left, the reference and key words in the middle, the author's reading right */
 .readings { flex: 1; min-height: 0; display: grid; align-content: center; gap: 28px; }
@@ -478,15 +480,21 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 /* FRAGMENTS:BEGIN */
 /* 01-0.css */
 /* sec-0: bright teal on the teal tint fails the 3:1 contrast check, so the big letter takes the text-safe teal */
-#sec-0 .section-no { color: var(--teal-ink); }
+#sec-0 .section-no { color: var(--teal-ink); grid-row: 1 / span 4; }
+/* the key term of the deck, defined where it is first used */
+#sec-0 .gloss { justify-self: start; margin-top: 12px; padding: 16px 30px; border: var(--border-w) solid var(--ink); border-radius: 999px; background: #FFFFFF; box-shadow: 6px 6px 0 var(--ink); font-size: var(--fs-body); line-height: 1.2; font-weight: 500; }
+#sec-0 .gloss b { font-weight: 800; color: var(--teal-ink); }
 
 /* three-schemes: four equal God-over-man schemes, one per card and two in the middle card (man and Adam) */
 #three-schemes .stack { gap: 40px; }
-#three-schemes .cards { grid-template-columns: 1fr 1.7fr 1fr; gap: 44px; }
-#three-schemes .card { padding: 28px 30px 30px; gap: 16px; }
+#three-schemes .cards { grid-template-columns: 1fr 718px 1.12fr; gap: 36px; }
+#three-schemes .card { padding: 28px 26px 30px; gap: 16px; }
+/* the third label takes two lines: the same room in every card keeps the four schemes on one level */
+#three-schemes .side-label { min-height: 48px; }
+#three-schemes .forkflow { flex: none; }
 #three-schemes .forkflow svg { width: 320px; }
 #three-schemes .wide .forkflow svg { width: 660px; }
-#three-schemes .cap { font-size: 30px; line-height: 1.22; font-weight: 500; text-wrap: balance; }
+#three-schemes .cap { margin-top: auto; font-size: 30px; line-height: 1.22; font-weight: 500; text-wrap: balance; }
 #three-schemes .cap b { font-weight: 700; color: var(--c-ink); }
 
 /* common-ground: 2x2 cards with the icon to the left, and a handshake seal where the four cards meet */
@@ -503,17 +511,20 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 
 #three-schemes .note .chip, #order-of-salvation .note .chip { vertical-align: middle; margin-right: 14px; }
 
-/* four-graces: four cards in a row with the human choice between the second and the third */
-#four-graces .graces { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr) 264px minmax(0, 1fr) 30px minmax(0, 1fr); gap: 12px; align-items: stretch; align-content: center; }
-#four-graces .card { min-height: 400px; padding: 30px 26px; gap: 18px; align-content: start; }
+/* four-graces: four cards in a row with the human choice between the second and the third; every step is joined by a drawn arrow */
+#four-graces .graces { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 47px minmax(0, 1fr) 47px 216px 38px minmax(0, 1fr) 47px minmax(0, 1fr); align-items: stretch; align-content: center; }
+#four-graces .card { min-height: 400px; padding: 30px 20px; gap: 18px; align-content: start; }
 #four-graces .card > svg.icon { width: 92px; height: 92px; padding: 20px; border-radius: 24px; border: var(--border-w) solid var(--ink); background: var(--c-tint, var(--paper-2)); color: var(--c-ink, var(--ink)); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-#four-graces .card h3 { font-size: 26px; }
+#four-graces .card h3 { font-size: 28px; }
 #four-graces .card p { font-size: 29px; line-height: 1.26; text-wrap: pretty; }
-#four-graces .step { align-self: center; font-size: 40px; font-weight: 700; text-align: center; color: var(--ink); }
-#four-graces .choice { align-self: center; display: grid; justify-items: center; gap: 10px; margin: 0 10px; padding: 34px 16px 38px; border: var(--border-w) solid var(--ink); border-radius: 60px; background: var(--c-tint); text-align: center; box-shadow: 0 9px 0 var(--c); }
+/* the arrow of .forkflow (4px ink shaft, filled tip), 3px clear of the box it points at; a card's 9px shadow fills the left of its gap */
+#four-graces .step { display: grid; align-items: center; justify-items: end; padding-right: 3px; }
+#four-graces .step svg { display: block; width: 32px; height: 20px; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+#four-graces .step .tip { fill: var(--ink); stroke: none; }
+#four-graces .choice { display: grid; justify-items: center; align-content: center; gap: 14px; padding: 34px 10px 38px; border: var(--border-w) solid var(--ink); border-radius: 60px; background: var(--c-tint); text-align: center; box-shadow: 0 9px 0 var(--c); }
 #four-graces .choice svg { width: 64px; height: 64px; padding: 12px; border-radius: 50%; border: var(--border-w) solid var(--ink); background: #FFFFFF; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-#four-graces .choice b { font: 700 26px/1.15 var(--font-display); color: var(--ink); }
-#four-graces .choice span { font-size: 26px; line-height: 1.2; color: var(--ink); text-wrap: balance; }
+#four-graces .choice b { font: 700 28px/1.15 var(--font-display); color: var(--ink); }
+#four-graces .choice span { font-size: 28px; line-height: 1.2; color: var(--ink); text-wrap: balance; }
 /* 02-t.css */
 /* t-claim: shared ground as a row of pills above the contradiction; an icon heads each side */
 #t-claim .stack { gap: 38px; }
@@ -523,8 +534,10 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 #t-claim .versus .card { min-height: 0; display: grid; grid-template-columns: 104px 1fr; gap: 14px 32px; align-content: start; padding: 38px 40px; }
 #t-claim .versus .card > svg.icon { grid-row: 1 / span 2; align-self: center; width: 104px; height: 104px; padding: 22px; border-radius: 26px; border: var(--border-w) solid var(--ink); background: var(--c-tint); color: var(--c-ink); }
 #t-claim .versus .card > .side-label { align-self: end; }
-#t-claim .versus .card > h3 { align-self: start; }
-#t-claim .versus .card > p:last-child { grid-column: 1 / -1; margin-top: 12px; }
+#t-claim .versus .card > h3 { align-self: start; font-size: 38px; }
+#t-claim .versus .card > p:not(.side-label) { grid-column: 1 / -1; margin-top: 12px; }
+#t-claim .versus mark { white-space: nowrap; }
+#t-claim .versus .card > .refs { grid-column: 1 / -1; display: flex; gap: 12px; margin-top: 6px; }
 #t-claim .note { display: flex; align-items: center; gap: 20px; font-weight: 600; }
 #t-claim .note .chip { align-self: center; flex: none; }
 
@@ -572,34 +585,75 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 #t-covenants .balance figcaption { grid-column: 1 / -1; grid-row: 3; margin-top: 64px; display: flex; align-items: center; gap: 16px; font: 500 var(--fs-small)/1.3 var(--font-body); color: var(--ink-2); }
 /* 03-u.css */
 /* u-foreknowledge: Peter's greeting with the Greek phrase beside it; under them Paul's chain, which starts from the same word */
-#u-foreknowledge .stack { gap: 44px; }
+#u-foreknowledge { gap: 36px; }
+#u-foreknowledge .stack { gap: 24px; }
 #u-foreknowledge .peter { display: grid; grid-template-columns: 1fr 520px; gap: 52px; align-items: stretch; }
-#u-foreknowledge .verse.big { padding: 40px 48px; gap: 28px; }
+#u-foreknowledge .verse.big { padding: 32px 48px; gap: 24px; }
 #u-foreknowledge .greek { display: grid; grid-template-columns: 84px 1fr; gap: 12px 24px; align-content: center; padding: 34px 38px; background: var(--c-tint); }
 #u-foreknowledge .greek svg.icon { width: 84px; height: 84px; padding: 18px; border: var(--border-w) solid var(--ink); border-radius: 22px; background: #FFFFFF; color: var(--c-ink); }
 #u-foreknowledge .greek .side-label { align-self: center; }
 #u-foreknowledge .greek .word { grid-column: 1 / -1; margin-top: 10px; font: 700 54px/1.1 var(--font-body); color: var(--c-ink); white-space: nowrap; }
 #u-foreknowledge .greek p:last-child { grid-column: 1 / -1; font-size: 34px; line-height: 1.25; font-weight: 600; }
-#u-foreknowledge .paul { padding: 30px 44px 36px; gap: 26px; }
+/* the bridge between Peter's noun and Paul's verb */
+#u-foreknowledge .same-word { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 16px 32px; font-size: 32px; line-height: 1.2; font-weight: 600; }
+#u-foreknowledge .same-word .chip { align-self: center; flex: none; }
+#u-foreknowledge .same-word b { font-weight: 700; color: var(--c-ink); }
+#u-foreknowledge .paul { padding: 26px 44px 32px; gap: 22px; }
 #u-foreknowledge .lineup { display: flex; align-items: center; gap: 22px; font-size: 36px; line-height: 1.3; font-weight: 500; }
 #u-foreknowledge .lineup .chip { align-self: center; flex: none; }
 #u-foreknowledge .chain { flex-wrap: nowrap; gap: 60px; }
 #u-foreknowledge .chain > li { flex: 1 1 auto; padding: 16px 20px; text-align: center; font-size: 36px; font-weight: 700; box-shadow: 5px 5px 0 var(--c, var(--ink)); }
 
-/* u-foreknow-covenant: each lane defines the same word ("word = meaning" on a tinted plate), then its ground */
-#u-foreknow-covenant .lanes { grid-template-columns: 1fr 76px 1.1fr 76px 1fr; }
-#u-foreknow-covenant .lane { min-height: 560px; padding: 36px 36px; gap: 28px; }
+/* u-foreknow-covenant: each lane opens with its tag and references, defines the same word ("word = meaning" on a tinted plate), then gives its ground */
+/* lanes size to their content and sit on the arrow line, so the short thesis has no void inside */
+#u-foreknow-covenant .lanes { grid-template-columns: 1fr 56px 1.3fr 56px 1fr; align-items: center; }
+#u-foreknow-covenant .lane { min-height: 0; padding: 36px 36px 40px; gap: 30px; }
 #u-foreknow-covenant .eq { display: flex; flex-direction: column; gap: 10px; padding: 26px 24px; border: var(--border-w) solid var(--ink); border-radius: 20px; background: var(--c-tint); font: 800 33px/1.14 var(--font-display); letter-spacing: -.02em; }
 #u-foreknow-covenant .eq .nw { white-space: nowrap; }
 #u-foreknow-covenant .eq b { font-weight: 800; }
 #u-foreknow-covenant .eq span { color: var(--c-ink); }
 /* Greek is set in the body face: the display face has no Greek */
 #u-foreknow-covenant .eq b[lang="el"] { font: 700 52px/1 var(--font-body); letter-spacing: 0; }
-#u-foreknow-covenant .lane > p:not(.eq) { font-size: 34px; line-height: 1.32; text-wrap: pretty; }
-#u-foreknow-covenant .lane .said { font-size: 44px; line-height: 1.24; font-weight: 600; }
-#u-foreknow-covenant .lane .refs { margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px; }
+#u-foreknow-covenant .lane > p:not(.eq) { font-size: 36px; line-height: 1.32; text-wrap: pretty; }
+#u-foreknow-covenant .lane > p.said { font-size: 42px; line-height: 1.28; font-weight: 600; }
+#u-foreknow-covenant .lane .refs { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+#u-foreknow-covenant .lane .refs > * { align-self: center; }
+/* pointer to the slide that answers the second half of the objection */
+#u-foreknow-covenant .lane > p.next { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 20px; border-top: var(--border-w) solid var(--ink); font-size: 28px; line-height: 1.2; font-weight: 700; color: var(--c-ink); }
+#u-foreknow-covenant .next svg { width: 36px; height: 36px; flex: none; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
-/* u-offered-choice: each verse card is headed by its verb (icon + the word asked of the human) */
+/* u-esau-choice: God's word before the birth as a band on top; under it a rail of Esau's own choices in the order of the story */
+#u-esau-choice { gap: 40px; }
+#u-esau-choice .stack { gap: 30px; }
+#u-esau-choice .esau { display: flex; flex-direction: column; }
+#u-esau-choice .who-line { display: flex; align-items: center; gap: 16px; font: 700 28px/1.1 var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
+#u-esau-choice .who-line svg { width: 58px; height: 58px; flex: none; }
+#u-esau-choice .who { fill: #FFFFFF; stroke: var(--ink); stroke-width: 3; }
+#u-esau-choice .who.god { fill: var(--ink); }
+#u-esau-choice .ico { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#u-esau-choice .who.god + .ico { stroke: #FFFFFF; }
+#u-esau-choice .before { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px 40px; margin: 0; padding: 24px 36px; }
+#u-esau-choice .before .who-line { display: grid; grid-template-columns: 58px auto; gap: 6px 16px; }
+#u-esau-choice .before .who-line svg { grid-row: 1 / span 2; }
+#u-esau-choice .before .side-label { grid-column: 2; }
+#u-esau-choice .before blockquote { margin: 0; font-size: 32px; line-height: 1.3; font-weight: 600; text-wrap: balance; }
+#u-esau-choice .before figcaption { display: flex; }
+/* the rail: a stem from God's word down to the pill, then an ink line to the right with a tick over every choice */
+#u-esau-choice .chose { position: relative; padding-top: 30px; }
+#u-esau-choice .chose::before { content: ""; position: absolute; left: 68px; top: 9px; height: 21px; border-left: 5px solid var(--ink); }
+#u-esau-choice .chose > .who-line { position: relative; z-index: 1; width: max-content; padding: 6px 30px 6px 8px; border: var(--border-w) solid var(--ink); border-radius: 999px; background: var(--c-tint); box-shadow: 5px 5px 0 var(--c); }
+#u-esau-choice .chose > .who-line svg { width: 54px; height: 54px; }
+#u-esau-choice .chose::after { content: ""; position: absolute; left: 200px; right: 190px; top: 66px; border-top: 5px solid var(--ink); }
+#u-esau-choice ol { list-style: none; margin: 0; padding: 24px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
+#u-esau-choice li { gap: 16px; padding: 24px 28px 26px; background: var(--c-tint); box-shadow: 7px 7px 0 var(--c); font-size: 32px; line-height: 1.3; font-weight: 500; }
+#u-esau-choice li::before { content: ""; position: absolute; left: 50%; top: -34px; height: 31px; border-left: 5px solid var(--ink); }
+#u-esau-choice li:first-child::before { top: -27px; height: 24px; }
+#u-esau-choice li q { text-wrap: pretty; }
+#u-esau-choice li .chip { margin-top: auto; }
+#u-esau-choice .note { font-size: 32px; font-weight: 600; }
+#u-esau-choice .note .chip { vertical-align: middle; margin-right: 14px; }
+
+/* u-offered-choice: each verse card is headed by the human's verb, in the form the verse has it */
 #u-offered-choice .stack { gap: 44px; }
 #u-offered-choice .cards { gap: 44px; }
 #u-offered-choice .verse { display: grid; grid-template-columns: 92px 1fr; grid-template-rows: auto 1fr auto; gap: 26px 28px; padding: 36px 38px 32px; }
@@ -621,19 +675,40 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 #u-god-opens .note { display: flex; align-items: center; gap: 20px; font-size: 36px; font-weight: 600; }
 #u-god-opens .note .chip { align-self: center; flex: none; }
 
-/* u-calvinist-1..3: a wider verse column (the proof text keeps the words Calvinism relies on) and larger side text */
+/* u-calvinist-1..3: a wider verse column (the proof text keeps the words Calvinism relies on); four type sizes: 54 headline, 32 readings, 28 verse, 24 labels */
 :is(#u-calvinist-1, #u-calvinist-2, #u-calvinist-3) { gap: 40px; }
-:is(#u-calvinist-1, #u-calvinist-2, #u-calvinist-3) :is(.readings-head, .row) { grid-template-columns: 1fr 540px 1fr; gap: 0 36px; }
-:is(#u-calvinist-1, #u-calvinist-2, #u-calvinist-3) .row > p { padding: 14px 28px; font-size: 30px; line-height: 1.26; }
+:is(#u-calvinist-1, #u-calvinist-2, #u-calvinist-3) :is(.readings-head, .row) { grid-template-columns: 1fr 500px 1fr; gap: 0 36px; }
+:is(#u-calvinist-1, #u-calvinist-2, #u-calvinist-3) .row > p { padding: 12px 26px; font-size: 32px; line-height: 1.2; }
 #u-calvinist-1 { gap: 16px; }
-#u-calvinist-1 .readings { gap: 18px; }
+#u-calvinist-1 .readings { gap: 16px; }
+#u-calvinist-3 .readings { gap: 24px; }
+/* u-romans-9: the proof text and its Calvinist reading in a narrow left column; right, the author's reading as three stacked cards */
+#u-romans-9 { gap: 36px; }
+#u-romans-9 .spot { flex: 1; min-height: 0; display: grid; grid-template-columns: 620px 1fr; gap: 56px; align-content: center; align-items: stretch; }
+#u-romans-9 .proof { display: flex; flex-direction: column; gap: 28px; }
+#u-romans-9 .verse { flex: 1; padding: 28px 32px; gap: 18px; }
+#u-romans-9 .verse blockquote { font-size: 28px; line-height: 1.36; }
+#u-romans-9 .reading { padding: 24px 32px 28px; gap: 12px; background: var(--c-tint); }
+#u-romans-9 .reading p:not(.side-label) { font-size: 32px; line-height: 1.24; font-weight: 700; text-wrap: balance; }
+#u-romans-9 .reply { position: relative; display: flex; }
+#u-romans-9 .reply > .chip { position: absolute; z-index: 2; left: 28px; top: -25px; padding: 8px 16px; }
+#u-romans-9 .icon-list { flex: 1; grid-auto-rows: auto; gap: 24px; }
+#u-romans-9 .icon-list li { display: grid; grid-template-columns: 72px 1fr; gap: 26px; align-items: center; padding: 22px 30px 22px 28px; }
+#u-romans-9 .icon-list li:first-child { padding-top: 34px; }
+#u-romans-9 .icon-list li > svg.icon { width: 72px; height: 72px; padding: 15px; }
+#u-romans-9 .icon-list li > div { padding: 0; display: flex; flex-direction: column; gap: 12px; }
+#u-romans-9 .icon-list p { font-size: 28px; line-height: 1.3; font-weight: 500; text-wrap: pretty; }
+#u-romans-9 .support { display: flex; align-items: center; gap: 14px; }
+#u-romans-9 .icon-list .support { font-weight: 600; }
+#u-romans-9 .support .chip { align-self: center; flex: none; padding: 8px 14px; }
+
 /* u-calvinist-2: the author's reply quotes the context, so that cell opens with the verse */
-#u-calvinist-2 .readings { gap: 28px; }
-#u-calvinist-2 .row > p { padding: 20px 28px; }
+#u-calvinist-2 .readings { gap: 26px; }
+#u-calvinist-2 .row > p { padding: 16px 26px; }
 #u-calvinist-2 .ctx { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; font-weight: 600; }
 #u-calvinist-2 .ctx .chip { align-self: center; flex: none; padding: 8px 14px; }
 /* 03-u2.css */
-/* u-almighty: the Calvinist argument as a chain, then the same "God sustains it" move applied to immortality and to freedom */
+/* u-almighty: the Calvinist argument as a chain, then the same "God sustains it" move applied to immortality and to freedom; four type sizes: 54 / 32 / 28 / 24 */
 #u-almighty { gap: 50px; }
 #u-almighty .stack { gap: 30px; }
 #u-almighty .argument { position: relative; }
@@ -644,40 +719,47 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 #u-almighty .chain b { font: inherit; font-weight: 800; }
 #u-almighty .versus { grid-template-columns: 1fr 170px 1fr; }
 #u-almighty .versus .card { min-width: 0; min-height: 0; justify-content: flex-start; gap: 16px; padding: 26px 32px; }
-#u-almighty .hold { display: flex; align-items: center; gap: 14px; font: 700 26px/1.1 var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
+#u-almighty .hold { display: flex; align-items: center; gap: 14px; font: 700 28px/1.1 var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
 #u-almighty .hold svg { width: 58px; height: 58px; flex: none; }
 #u-almighty .hold .who { fill: var(--ink); stroke: var(--ink); stroke-width: 3; }
 #u-almighty .hold .ico { fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-#u-almighty .hold i { font: 700 36px/1 var(--font-body); }
+#u-almighty .hold i { font: 700 32px/1 var(--font-body); }
 #u-almighty .hold b { padding: 12px 18px; border: var(--border-w) solid var(--ink); border-radius: 999px; background: var(--c-tint); color: var(--ink); font-weight: 700; }
 #u-almighty .refs { display: flex; align-items: center; gap: 16px; font-size: 28px; line-height: 1.25; font-weight: 600; }
 #u-almighty .refs .chip { align-self: center; flex: none; }
 #u-almighty .verdict { margin-top: auto; padding-top: 18px; border-top: var(--border-w) solid var(--ink); font-size: 28px; line-height: 1.3; font-weight: 600; color: var(--ruby-ink); }
-#u-almighty .note { display: flex; align-items: center; gap: 20px; font-size: 34px; font-weight: 600; }
+#u-almighty .note { display: flex; align-items: center; gap: 20px; font-size: 32px; font-weight: 700; }
 #u-almighty .note .chip { align-self: center; flex: none; }
 
-/* u-calvin-decree: the quote left; right, what it says as a chain (God decreed -> Adam fell) that ends in the question */
-#u-calvin-decree .quote-grid { grid-template-columns: 1fr 540px; gap: 72px; }
-#u-calvin-decree .quote { padding-top: 104px; }
-#u-calvin-decree .quote::before { top: -46px; font-size: 170px; }
-#u-calvin-decree .quote blockquote { font-size: 52px; line-height: 1.24; }
+/* u-calvin-decree: the quote and Calvin's own qualification left; right, both as a chain (God decreed -> Adam fell -> the guilt is man's) that ends in the question */
+#u-calvin-decree { gap: 36px; }
+#u-calvin-decree .quote-grid { grid-template-columns: 1fr 560px; grid-template-rows: minmax(0, 1fr); gap: 72px; align-items: stretch; }
+#u-calvin-decree .said { display: flex; flex-direction: column; justify-content: space-between; gap: 30px; }
+#u-calvin-decree .quote { padding-top: 92px; }
+#u-calvin-decree .quote::before { top: -34px; font-size: 150px; }
+#u-calvin-decree .quote blockquote { font-size: 46px; line-height: 1.24; }
+#u-calvin-decree .caveat { margin: 0; padding: 24px 32px 28px; gap: 14px; background: var(--c-tint); }
+#u-calvin-decree .caveat figcaption { display: flex; align-items: center; gap: 16px; }
+#u-calvin-decree .caveat .chip { align-self: center; }
+#u-calvin-decree .caveat blockquote { margin: 0; font-size: 32px; line-height: 1.3; font-weight: 600; text-wrap: balance; }
 #u-calvin-decree .quote mark { font-weight: inherit; }
 #u-calvin-decree .quote figcaption { display: flex; align-items: center; gap: 16px; font: 500 var(--fs-small)/1.3 var(--font-body); color: var(--ink-2); }
 #u-calvin-decree .quote figcaption .chip { align-self: center; flex: none; }
 #u-calvin-decree .decree { display: flex; flex-direction: column; align-items: stretch; }
-#u-calvin-decree .step { display: flex; align-items: center; gap: 20px; padding: 20px 28px; border: var(--border-w) solid var(--ink); border-radius: 24px; background: var(--c-tint, #FFFFFF); box-shadow: 7px 7px 0 var(--c, var(--ink)); font: 700 38px/1.1 var(--font-display); letter-spacing: -.02em; }
+#u-calvin-decree .step { display: flex; align-items: center; gap: 20px; padding: 14px 28px; border: var(--border-w) solid var(--ink); border-radius: 24px; background: var(--c-tint, #FFFFFF); box-shadow: 7px 7px 0 var(--c, var(--ink)); font: 700 38px/1.1 var(--font-display); letter-spacing: -.02em; }
 #u-calvin-decree .step svg { width: 62px; height: 62px; flex: none; }
 #u-calvin-decree .step .who { fill: #FFFFFF; stroke: var(--ink); stroke-width: 3; }
 #u-calvin-decree .step .who.god { fill: var(--ink); }
 #u-calvin-decree .step .ico { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #u-calvin-decree .step .who.god + .ico { stroke: #FFFFFF; }
 /* the link between two steps: a vertical ink line with an arrowhead, optionally labelled */
-#u-calvin-decree .by { position: relative; min-height: 96px; margin-left: 58px; padding: 14px 0 22px 44px; display: flex; align-items: center; gap: 16px; font-size: 30px; line-height: 1.2; font-weight: 700; color: var(--c-ink, var(--ink)); }
+#u-calvin-decree .by { position: relative; flex: 1; min-height: 76px; margin-left: 58px; padding: 14px 0 22px 44px; display: flex; align-items: center; gap: 16px; font-size: 32px; line-height: 1.2; font-weight: 700; color: var(--c-ink, var(--ink)); }
 #u-calvin-decree .by::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 16px; border-left: 5px solid var(--ink); }
 #u-calvin-decree .by::after { content: ""; position: absolute; left: -9px; bottom: 6px; border: 12px solid transparent; border-top: 16px solid var(--ink); border-bottom: 0; }
 #u-calvin-decree .by svg.icon { width: 56px; height: 56px; padding: 11px; border: var(--border-w) solid var(--ink); border-radius: 16px; background: var(--c-tint); color: var(--c-ink); }
-#u-calvin-decree .commentary { padding: 28px 32px 32px; gap: 16px; background: var(--c-tint); }
-#u-calvin-decree .commentary h3 { font-size: 44px; line-height: 1.1; color: var(--ink); }
+#u-calvin-decree .commentary { padding: 22px 32px 26px; gap: 12px; background: var(--c-tint); }
+#u-calvin-decree .commentary h3 { font-size: 38px; line-height: 1.12; color: var(--ink); }
+#u-calvin-decree .commentary p { font-size: 32px; line-height: 1.26; font-weight: 600; text-wrap: balance; }
 
 /* u-choose-not-to-choose: two plum cards (both are the Calvinist account), the shared verb marked in ruby */
 #u-choose-not-to-choose .stack { gap: 36px; }
@@ -687,13 +769,20 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 #u-choose-not-to-choose .versus .card p:not(.side-label) { font-size: 34px; line-height: 1.3; }
 #u-choose-not-to-choose .note .chip { vertical-align: middle; margin-right: 14px; }
 
-/* u-adam: the fork on top, Adam's excuse and its paraphrase side by side below, then the question */
-#u-adam .stack { gap: 26px; }
-#u-adam .blame { display: grid; grid-template-columns: 1fr 64px 1fr; gap: 18px; align-items: stretch; }
-#u-adam .blame .verse { padding: 22px 30px 24px; gap: 14px; justify-content: center; }
-#u-adam .blame blockquote { font-size: 31px; line-height: 1.28; }
-#u-adam .blame figcaption { display: flex; align-items: center; gap: 14px; font-size: 28px; line-height: 1.2; color: var(--ink-2); }
+/* u-adam: the three-way fork on top, Adam's excuse and its paraphrase side by side below, then the question */
+#u-adam { gap: 20px; }
+#u-adam .stack { gap: 16px; }
+#u-adam .forkflow text { font-size: 28px; font-weight: 500; }
+#u-adam .forkflow .main { font-size: 32px; font-weight: 600; }
+#u-adam .forkflow :is(.lbl, .cite) { font-size: 24px; font-weight: 700; letter-spacing: .04em; }
+#u-adam .forkflow .cite { font-weight: 500; letter-spacing: 0; fill: var(--ink); }
+#u-adam .blame { display: grid; grid-template-columns: .88fr 52px 1.12fr; gap: 14px; align-items: stretch; }
+#u-adam .blame .verse { padding: 16px 28px 18px; gap: 10px; justify-content: center; }
+#u-adam .blame blockquote { font-size: 28px; line-height: 1.26; }
+#u-adam .blame figcaption { display: flex; align-items: center; gap: 14px; font-size: 24px; line-height: 1.2; font-weight: 600; color: var(--ink-2); }
+#u-adam .blame figcaption .chip { padding: 8px 14px; }
 #u-adam .blame .lane-arrow { align-self: center; }
+#u-adam .note { padding: 14px 32px; font-size: 32px; font-weight: 600; }
 #u-adam .note .chip { vertical-align: middle; margin-right: 14px; }
 /* 04-l.css */
 /* l-whole-world: four verse cards, the icon tile to the left of the text */
@@ -714,13 +803,15 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 #l-calvinist .k { font-weight: 800; fill: var(--c-ink); }
 
 /* l-all-rise: three numbered steps of 1 Cor 15:23; the third (teal) is the author's addition */
-#l-all-rise .stack { gap: 60px; }
+#l-all-rise h2 .chip { margin: -12px 0 -12px 16px; vertical-align: middle; }
+#l-all-rise .stack { gap: 48px; }
 #l-all-rise .flow { flex: none; align-items: stretch; padding-top: 34px; grid-auto-columns: auto; grid-template-columns: 1fr 1fr 1.45fr; }
 #l-all-rise .flow > li { min-height: 0; padding-top: 56px; gap: 18px; }
 #l-all-rise .flow > li > svg.icon { position: absolute; right: 30px; top: 28px; width: 84px; height: 84px; padding: 18px; border-radius: 22px; border: var(--border-w) solid var(--ink); background: var(--c-tint, #FFFFFF); color: var(--c-ink, var(--ink)); }
 #l-all-rise .flow h3 { font-size: 40px; padding-right: 110px; min-height: 92px; align-content: center; }
 #l-all-rise .flow p { font-size: 36px; line-height: 1.34; font-weight: 500; }
-#l-all-rise .note { display: flex; align-items: center; gap: 24px; font-size: 34px; }
+#l-all-rise .note { display: flex; align-items: center; gap: 20px; font-size: 34px; }
+#l-all-rise .note > :first-child { flex: 1; margin-right: 12px; text-wrap: balance; }
 #l-all-rise .note .chip { align-self: center; flex: none; }
 #l-all-rise .refs { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
 #l-all-rise .refs .chip { margin-top: 0; }
@@ -732,6 +823,27 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 #l-failure .option p { font-size: 36px; line-height: 1.3; font-weight: 500; }
 #l-failure mark { white-space: nowrap; }
 /* 05-i.css */
+/* sec-i: Unbounded's "I" is a bare bar, so this divider draws the letter with serifs on a tile like the title acrostic */
+#sec-i .section-no { position: relative; width: 300px; height: 300px; border: var(--border-w) solid var(--ink); border-radius: var(--radius-l); background: #FFFFFF; box-shadow: 14px 14px 0 var(--plum); transform: rotate(-3deg); font-size: var(--fs-label); color: transparent; text-shadow: none; }
+#sec-i .section-no::before, #sec-i .section-no::after { content: ""; position: absolute; left: 50%; background: var(--plum-ink); }
+#sec-i .section-no::before { top: 56px; bottom: 56px; width: 58px; margin-left: -29px; }
+#sec-i .section-no::after { top: 56px; width: 156px; height: 40px; margin-left: -78px; box-shadow: 0 142px 0 var(--plum-ink); }
+
+/* i-two-wills: the Calvinist distinction as two plum cards, each ending in what happens to that will */
+#i-two-wills .stack { gap: 44px; }
+#i-two-wills .card { padding: 34px 40px 30px; gap: 22px; }
+#i-two-wills .card h3 { font-size: 40px; }
+#i-two-wills .def { font-size: 34px; line-height: 1.25; font-weight: 600; }
+#i-two-wills .cite { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: center; font-size: 34px; line-height: 1.25; font-weight: 500; }
+#i-two-wills .cite .chip { justify-self: start; }
+#i-two-wills .def + .cite:has(+ .verdict) { margin-block: auto; }
+#i-two-wills .verdict { display: flex; align-items: center; gap: 24px; margin-top: auto; padding-top: 24px; border-top: var(--border-w) solid var(--ink); font-size: 34px; line-height: 1.2; font-weight: 700; }
+#i-two-wills .verdict svg { flex: none; width: 120px; height: 48px; fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+#i-two-wills .verdict .wall { stroke-width: 9; }
+#i-two-wills .verdict .goal { fill: var(--plum); stroke-width: 3; }
+#i-two-wills .note { display: flex; align-items: center; gap: 24px; font-size: 34px; }
+#i-two-wills .note .chip { flex: none; align-self: center; }
+
 /* i-resist: the two halves of Mt 23:37 as the contradiction panel, three more texts below */
 #i-resist .stack { gap: 44px; }
 #i-resist .versus .card { min-height: 0; justify-content: center; gap: 20px; padding: 32px 38px; }
@@ -758,11 +870,31 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 #i-calling .note { margin-top: 14px; font-size: 34px; }
 #i-calling mark { white-space: nowrap; }
 
-/* i-calvinist: three rows of Jn 6:37-45, larger than the default readings because there are only three */
-#i-calvinist .readings { gap: 20px; }
+/* i-two-calls: nested rings (many hear, the elect come) with a leader from each ring to its card */
+#i-two-calls .stack { gap: 44px; }
+#i-two-calls .calls { display: grid; grid-template-columns: 560px 1fr; grid-template-rows: 216px 216px; gap: 32px 0; }
+#i-two-calls .forkflow { grid-row: 1 / span 2; }
+#i-two-calls .forkflow svg { width: 560px; }
+#i-two-calls .ring { font: 800 32px var(--font-body); }
+#i-two-calls .inner { fill: #FFFFFF; }
+#i-two-calls .inner-sh { fill: var(--ink); }
+#i-two-calls .many circle { fill: #FFFFFF; stroke: var(--ink); stroke-width: 3; }
+#i-two-calls .few circle { fill: var(--plum); stroke: var(--ink); stroke-width: 3; }
+#i-two-calls .pin { fill: var(--ink); }
+#i-two-calls .card { justify-content: center; padding: 22px 36px; gap: 12px; }
+#i-two-calls .card h3 { font-size: 40px; }
+#i-two-calls .card p { font-size: 32px; line-height: 1.25; font-weight: 500; }
+#i-two-calls .refs { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 4px; }
+#i-two-calls .refs q { margin-left: 8px; font-weight: 600; }
+#i-two-calls .note { display: flex; align-items: center; gap: 24px; font-size: 32px; }
+#i-two-calls .note .chip { flex: none; align-self: center; }
+
+/* i-calvinist: three rows of Jn 6:37-45; the readings are sized to their text and sit on the connector line */
+#i-calvinist .readings { gap: 26px; }
 #i-calvinist .readings-head, #i-calvinist .readings .row { grid-template-columns: 1fr 560px 1fr; }
-#i-calvinist .readings .row > * { padding: 12px 30px; font-size: 32px; }
-#i-calvinist .readings .text { padding-top: 26px; font-size: 30px; gap: 4px; }
+#i-calvinist .readings .row > * { padding: 16px 30px; font-size: 32px; }
+#i-calvinist .readings .row > p { align-self: center; }
+#i-calvinist .readings .text { padding-top: 28px; font-size: 28px; gap: 4px; }
 #i-calvinist .readings .text q { display: block; }
 #i-calvinist mark { white-space: nowrap; }
 /* 06-p.css */
@@ -808,15 +940,18 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 #p-if-only .row > div { position: relative; display: grid; align-content: center; padding: 24px 30px 14px; border: var(--border-w) solid var(--ink); border-radius: 22px; background: #FFFFFF; font-size: 32px; line-height: 1.26; font-weight: 500; text-wrap: pretty; }
 #p-if-only .row > .cond { padding-top: 14px; background: var(--c-tint); box-shadow: 7px 7px 0 var(--c); }
 #p-if-only .promise .chip { position: absolute; left: 26px; top: -25px; padding: 8px 16px; }
-/* p-devil: the two warnings under the question */
-#p-devil .option { padding: 34px 38px 30px; gap: 20px; }
-#p-devil .option blockquote { font-size: 36px; }
+/* p-devil: the two warnings fill the width under the question and reach the bottom line of the other slides */
+#p-devil { gap: 68px; }
+#p-devil .options { flex: 1; min-height: 0; max-width: none; grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 52px; }
+#p-devil .option { padding: 46px 48px 40px; gap: 28px; }
+#p-devil .option blockquote { font-size: 44px; line-height: 1.36; }
 
 /* p-process: three tenses of salvation as tiles on a time arrow; the suffix carries the tense */
 #p-process .stack { gap: 30px; }
 #p-process .tenses { flex: none; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 72px; }
 #p-process .tenses > li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 22px 28px 20px; border: var(--border-w) solid var(--ink); border-radius: var(--radius-m); background: var(--c-tint, #FFFFFF); box-shadow: 8px 8px 0 var(--c, var(--ink)); }
-#p-process .tenses > li + li::before { content: "\2192"; position: absolute; left: -62px; top: 50%; transform: translateY(-50%); font: 700 48px/1 var(--font-body); color: var(--ink); }
+#p-process .tense-arrow { position: absolute; left: -62px; top: calc(50% - 26px); width: 52px; height: 52px; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#p-process .tense-arrow .tip { fill: var(--ink); }
 #p-process .tense { font: 700 var(--fs-label)/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c-ink, var(--ink-2)); }
 #p-process .tenses b { font: 800 50px/1.1 var(--font-display); letter-spacing: -.02em; }
 #p-process .tenses b i { font-style: normal; background: var(--teal); border-radius: 8px; padding: 0 .06em; }
@@ -829,11 +964,12 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 #p-process .cards .verse blockquote { font-size: 30px; line-height: 1.28; }
 #p-process .note { padding: 16px 28px; font-size: 32px; }
 
-/* p-regain: olive branches make Paul's cut-off / regrafted movement visible */
-
-/* p-assurance: the primary quote is deliberately large, but must stay inside the page */
-
 #p-if-only .if { position: relative; align-self: center; justify-self: center; padding: 10px 18px; border: var(--border-w) solid var(--ink); border-radius: 999px; background: var(--teal); color: var(--ink); font: 800 26px/1 var(--font-display); }
+
+/* p-calvinist: a wider verse column keeps every row at two lines under the two-line headline */
+#p-calvinist .readings-head, #p-calvinist .readings .row { grid-template-columns: 1fr 560px 1fr; }
+#p-calvinist .readings .row > * { font-size: 30px; }
+#p-calvinist .readings mark { white-space: nowrap; }
 
 /* p-regain (redrawn): a root line, a living branch, a broken one and the same branch grafted back */
 #p-regain .stack { gap: 28px; }
@@ -855,23 +991,40 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 #p-regain .olive .clash-label { fill: var(--ruby-ink); }
 #p-regain .olive figcaption { display: flex; gap: 16px; align-items: center; justify-content: center; }
 
-/* p-assurance: Augustine's sentence large on the left; the claim and the chapter title it answers on the right */
-#p-assurance .quote-grid { grid-template-columns: 1.25fr 1fr; gap: 64px; }
-#p-assurance .quote { padding: 150px 44px 40px; }
-#p-assurance .quote::before { left: 36px; top: 4px; font-size: 150px; color: var(--ruby); }
-#p-assurance .quote blockquote { font-size: 44px; line-height: 1.22; }
-#p-assurance .quote mark { font-weight: inherit; }
-#p-assurance .quote figcaption { font: 500 28px/1.3 var(--font-body); color: var(--ink-2); }
-#p-assurance .claims { display: grid; gap: 40px; }
-#p-assurance .claims .card { padding: 30px 36px 34px; gap: 14px; }
-#p-assurance .claims h3 { font-size: 34px; line-height: 1.22; }
+/* p-not-of-us: three Calvinist answers as plum cards; under them the open question and, under the third, the author's existing reply */
+#p-not-of-us .answers { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); align-content: center; gap: 48px 44px; }
+#p-not-of-us .answers .card { padding: 32px 34px 30px; gap: 20px; }
+#p-not-of-us .answers blockquote { font-size: 40px; line-height: 1.3; }
+#p-not-of-us .answers h3 { margin-top: auto; padding-top: 24px; border-top: var(--border-w) solid var(--ink); font-size: 32px; line-height: 1.2; }
+#p-not-of-us .means svg.icon { width: 84px; height: 84px; padding: 17px; border: var(--border-w) solid var(--ink); border-radius: 22px; background: var(--c-tint); color: var(--c-ink); }
+#p-not-of-us .means p { font-size: 40px; line-height: 1.3; font-weight: 500; text-wrap: pretty; }
+#p-not-of-us .note { grid-column: span 2; display: flex; align-items: center; gap: 22px; font-size: 32px; }
+#p-not-of-us .note .chip { align-self: center; flex: none; }
+#p-not-of-us .reply { position: relative; align-content: center; padding: 30px 28px 18px; border: var(--border-w) solid var(--ink); border-radius: 20px; background: var(--c-tint); box-shadow: 6px 6px 0 var(--c); font-size: 32px; line-height: 1.3; font-weight: 500; text-wrap: pretty; }
+#p-not-of-us .reply::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: 48px; border-left: var(--border-w) solid var(--ink); }
+#p-not-of-us .reply .chip { position: absolute; left: 24px; top: -25px; padding: 8px 16px; }
+
+/* p-assurance: Augustine's sentence large on the left; the claim and the chapter title beside it; the open question below */
+#p-assurance .stack { gap: 36px; }
+#p-assurance .quote-grid { flex: none; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: stretch; }
+#p-assurance .quote { padding: 34px 44px 32px; gap: 22px; }
+#p-assurance .quote::before { left: 40px; top: 6px; font-size: 104px; color: var(--ruby); }
+#p-assurance .quote .side-label { min-height: 56px; padding-left: 132px; align-content: center; }
+#p-assurance .quote blockquote { font-size: 42px; line-height: 1.22; }
+#p-assurance .quote mark { font-weight: inherit; white-space: nowrap; }
+#p-assurance .quote figcaption { margin-top: auto; font: 500 28px/1.3 var(--font-body); color: var(--ink-2); }
+#p-assurance .claims { display: grid; gap: 36px; }
+#p-assurance .claims .card { padding: 28px 34px 30px; gap: 14px; justify-content: center; }
+#p-assurance .claims h3 { font-size: 32px; line-height: 1.22; }
+#p-assurance .note { display: flex; align-items: center; gap: 22px; font-size: 34px; }
+#p-assurance .note .chip { align-self: center; flex: none; }
 /* 07-q.css */
 #sec-q .section-no { color: var(--sun-ink); }
 /* q-hard-verses: three large quote cards plus the question, the stack fills the slide */
 #q-hard-verses .stack { gap: 56px; }
 #q-hard-verses .cards { gap: 52px; }
-#q-hard-verses .card { padding: 48px 44px 36px; gap: 28px; }
-#q-hard-verses blockquote { font-size: 44px; line-height: 1.28; }
+#q-hard-verses .card { padding: 40px; gap: 28px; }
+#q-hard-verses blockquote { font-size: 36px; line-height: 1.3; }
 #q-hard-verses .note { font-size: 40px; padding: 18px 32px; }
 
 /* q-david-census: larger versus cards plus the sun question */
@@ -882,35 +1035,56 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 #q-david-census .tension-mark { width: 104px; height: 104px; font-size: 60px; }
 #q-david-census .note { font-size: 40px; padding: 18px 32px; }
 
-/* q-unevangelised: two readings enlarged, the author's Acts 17:26-27 verse, sources as chips */
-#q-unevangelised .stack { gap: 24px; }
-#q-unevangelised .readings { gap: 16px; }
+/* q-unevangelised: two readings, then what each side rests on: Bavinck (plum, left) and Acts 17:26-27 (teal, right). Sizes: 54 / 32 / 28 / 24 */
+#q-unevangelised .stack { gap: 36px; }
+#q-unevangelised .readings { gap: 26px; }
 #q-unevangelised .readings-head, #q-unevangelised .readings .row { grid-template-columns: 1fr 520px 1fr; }
 #q-unevangelised .readings .row > * { padding: 14px 28px; font-size: 32px; }
-#q-unevangelised .readings .text { padding-top: 28px; font-size: 30px; }
-#q-unevangelised .verse { padding: 20px 36px; gap: 16px; }
-#q-unevangelised .verse blockquote { font-size: 36px; }
-#q-unevangelised .verse figcaption { margin-top: 8px; }
-#q-unevangelised .src-chips { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+#q-unevangelised .readings .text { padding-top: 28px; font-size: 28px; }
+#q-unevangelised .grounds { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+#q-unevangelised .grounds .card { padding: 24px 32px; gap: 18px; }
+#q-unevangelised .grounds p, #q-unevangelised .verse blockquote { font-size: 32px; line-height: 1.3; font-weight: 500; text-wrap: pretty; }
+#q-unevangelised .grounds .card > .chip { margin-top: auto; }
 #q-unevangelised mark { white-space: nowrap; }
 
 /* q-infants: Dort I.17 against a discussion question, two large cards */
-#q-infants .cards { gap: 56px; }
-#q-infants .card { justify-content: center; padding: 40px 48px; gap: 22px; }
-#q-infants .card h3 { font-size: 40px; line-height: 1.18; }
-#q-infants .card p:not(.side-label) { font-size: 30px; line-height: 1.32; }
-#q-infants .src-chips { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+#q-infants .cards { gap: 56px; align-content: stretch; }
+#q-infants .card { justify-content: flex-start; padding: 22px 44px 28px; gap: 12px; }
+#q-infants .card > svg.icon { position: absolute; right: 36px; top: 18px; width: 72px; height: 72px; padding: 14px; border-radius: 20px; }
+#q-infants .side-label { min-height: 84px; align-content: center; padding: 0 100px 20px 0; border-bottom: var(--border-w) solid var(--ink); }
+#q-infants .card h3 { font-size: 32px; line-height: 1.18; }
+#q-infants .card h3 { margin-top: 8px; }
+#q-infants .card p:not(.side-label) + h3 { padding-top: 20px; border-top: var(--border-w) solid var(--ink); }
+#q-infants .card p:not(.side-label) { font-size: 32px; line-height: 1.3; }
+#q-infants .card.q h3 { margin-block: auto; font-size: 44px; line-height: 1.16; }
+#q-infants .card.q p:not(.side-label) { padding-top: 24px; border-top: var(--border-w) solid var(--ink); }
+#q-infants .src-chips { display: flex; flex-wrap: wrap; gap: 16px; margin-top: auto; padding-top: 8px; }
+
+/* closing: the title acrostic again, each letter answered by one decisive text; the model and the invitation below */
+#closing .stack { gap: 40px; }
+#closing .tulip { list-style: none; margin: 0; padding: 0 0 8px; display: grid; grid-template-columns: repeat(5, 1fr); }
+#closing .tulip li { display: flex; flex-direction: column; align-items: center; gap: 34px; }
+#closing .tulip b { position: relative; width: 220px; height: 220px; display: grid; place-items: center; border: var(--border-w) solid var(--ink); border-radius: var(--radius-l); background: var(--plum-tint); box-shadow: 11px 11px 0 var(--plum); font: 800 136px/1 var(--font-display); color: var(--plum-ink); }
+#closing .tulip li:nth-child(odd) b { transform: rotate(-3deg); }
+#closing .tulip li:nth-child(even) b { transform: rotate(3deg); }
+#closing .tulip b.serif { color: transparent; }
+#closing .tulip b.serif::before, #closing .tulip b.serif::after { content: ""; position: absolute; left: 50%; background: var(--plum-ink); }
+#closing .tulip b.serif::before { top: 58px; bottom: 58px; width: 34px; margin-left: -17px; }
+#closing .tulip b.serif::after { top: 58px; width: 92px; height: 26px; margin-left: -46px; box-shadow: 0 72px 0 var(--plum-ink); }
+#closing .tulip .chip { align-self: center; padding: 12px 24px; font-size: 32px; box-shadow: 5px 5px 0 var(--ink); }
+#closing .note { display: flex; align-items: center; gap: 24px; font-size: 34px; }
+#closing .note .chip { flex: none; align-self: center; }
 
 /* sources: a large two-column dl fills the slide, no internal production notes */
-#sources .credits { flex: 1; align-content: center; gap: 56px 96px; font-size: 40px; line-height: 1.28; }
-#sources .credits > div { padding: 28px 0; border-top: var(--border-w) solid var(--ink); }
+#sources .credits { flex: 1; align-content: center; gap: 36px 96px; font-size: 40px; line-height: 1.28; }
+#sources .credits > div { padding: 22px 0; border-top: var(--border-w) solid var(--ink); }
 #sources .credits dt { font-size: 28px; margin-bottom: 16px; color: var(--ink); }
 
 /* q-eternal: a three-box causal chain, 1 Tim 6:16 as a verse chip, the question below */
 #q-eternal .stack { gap: 44px; }
-#q-eternal .forkflow text { font-size: 36px; }
+#q-eternal .forkflow text { font-size: 38px; }
 #q-eternal .forkflow .lbl { font-size: 28px; letter-spacing: .08em; }
-#q-eternal .verse-chip { display: flex; align-items: center; justify-content: center; gap: 32px; margin: 0; padding: 26px 36px; border: var(--border-w) solid var(--ink); border-radius: 24px; background: #FFFFFF; box-shadow: 8px 8px 0 var(--ink); font-size: 42px; font-weight: 600; }
+#q-eternal .verse-chip { display: flex; align-items: center; justify-content: center; gap: 32px; margin: 0; padding: 36px; border: var(--border-w) solid var(--ink); border-radius: 24px; background: #FFFFFF; box-shadow: 8px 8px 0 var(--ink); font-size: 44px; font-weight: 600; }
 #q-eternal .verse-chip .chip { align-self: center; flex: none; }
 #q-eternal .note { display: flex; align-items: center; gap: 24px; font-size: 36px; }
 #q-eternal .note .chip { flex: none; align-self: center; }
@@ -981,6 +1155,7 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
   <p class="eyebrow">Модель</p>
   <h2>Избрание, благодать и выбор</h2>
   <p class="lead">Бог избирает во Христе по предузнанию; благодать даёт выбор, и ей можно противиться</p>
+  <p class="gloss"><b>Предузнание:</b> Бог заранее знает, кто примет Христа</p>
 </section>
 
 <section class="slide" id="three-schemes">
@@ -1064,7 +1239,7 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
             </g>
           </svg>
         </figure>
-        <p class="cap">Бог определяет, <b>а выбор остаётся</b></p>
+        <p class="cap">Компатибилизм: исход определяет Бог, <b>а человек выбирает добровольно</b></p>
       </div>
     </div>
     <p class="note q"><span class="chip q">вопрос</span> Если у Адама выбор был, почему у нас его быть не может?</p>
@@ -1076,7 +1251,6 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
     <p class="eyebrow">0 · Модель</p>
     <h2>В чём мы согласны</h2>
   </div>
-  <!-- QUESTION FOR OWNER: ODP S12.1 «Представленная система — бинарная: противопоставляет выбор Бога и человека» — whose system is meant? Kept as the shared critique of any either-or scheme. -->
   <div class="cards cols-2">
     <div class="card">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
@@ -1109,25 +1283,21 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
   </div>
   <div class="stack">
     <figure class="forkflow">
-      <svg viewBox="0 0 1680 552" role="img" aria-label="Общие шаги: Бог предузнал и избрал, сотворил, человек наследует грех Адама, Бог хранит и призывает. Затем выбор человека: Иаков принял Христа и приходит в Царство Божье, Исав не принял и приходит на суд">
+      <svg viewBox="0 0 1680 560" role="img" aria-label="Общие шаги: Бог предузнал и избрал, сотворил, человек наследует грех Адама, Бог хранит и призывает. Затем выбор человека: Иаков принял Христа и приходит в Царство Божье, Исав не принял и приходит на суд">
         <defs><marker id="order-of-salvation-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="tip" d="M0 0 10 5 0 10z"/></marker></defs>
-        <!-- row 1: the shared road -->
         <path class="arrow" d="M318 76H355" marker-end="url(#order-of-salvation-tip)"/>
         <path class="arrow" d="M655 76H692" marker-end="url(#order-of-salvation-tip)"/>
         <path class="arrow" d="M992 76H1029" marker-end="url(#order-of-salvation-tip)"/>
         <path class="arrow" d="M1329 76H1366" marker-end="url(#order-of-salvation-tip)"/>
-        <!-- the road turns back to the fork -->
         <path class="arrow" d="M1514 140V160Q1514 178 1496 178H140Q122 178 122 196V284" marker-end="url(#order-of-salvation-tip)"/>
         <path class="arrow" d="M230 340C264 340 250 280 284 280" marker-end="url(#order-of-salvation-tip)"/>
         <path class="arrow" d="M230 368C264 368 250 428 284 428" marker-end="url(#order-of-salvation-tip)"/>
-        <!-- row 2: Jacob -->
-        <path class="arrow" d="M624 280H658" marker-end="url(#order-of-salvation-tip)"/>
-        <path class="arrow" d="M966 280H1000" marker-end="url(#order-of-salvation-tip)"/>
-        <path class="arrow" d="M1300 280H1334" marker-end="url(#order-of-salvation-tip)"/>
-        <!-- row 3: Esau -->
-        <path class="arrow" d="M624 428H658" marker-end="url(#order-of-salvation-tip)"/>
-        <path class="arrow" d="M966 428H1000" marker-end="url(#order-of-salvation-tip)"/>
-        <path class="arrow" d="M1300 428H1334" marker-end="url(#order-of-salvation-tip)"/>
+        <path class="arrow" d="M620 280H654" marker-end="url(#order-of-salvation-tip)"/>
+        <path class="arrow" d="M946 280H980" marker-end="url(#order-of-salvation-tip)"/>
+        <path class="arrow" d="M1296 280H1330" marker-end="url(#order-of-salvation-tip)"/>
+        <path class="arrow" d="M620 428H654" marker-end="url(#order-of-salvation-tip)"/>
+        <path class="arrow" d="M946 428H980" marker-end="url(#order-of-salvation-tip)"/>
+        <path class="arrow" d="M1296 428H1330" marker-end="url(#order-of-salvation-tip)"/>
 
         <g transform="translate(24 24)">
           <rect class="sh" x="8" y="8" width="284" height="104" rx="24"/><rect class="box" width="284" height="104" rx="24"/>
@@ -1162,50 +1332,52 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
         </g>
 
         <g class="mine" transform="translate(292 228)">
-          <rect class="sh" x="8" y="8" width="322" height="104" rx="24"/><rect class="box" width="322" height="104" rx="24"/>
-          <text class="lbl" x="161" y="32">Иаков</text><text x="161" y="68">принял Христа</text>
+          <rect class="sh" x="8" y="8" width="318" height="104" rx="24"/><rect class="box" width="318" height="104" rx="24"/>
+          <text class="lbl" x="159" y="32">Иаков</text><text x="159" y="68">принял Христа</text>
           <g transform="translate(6 0)"><circle class="who" r="24"/><g class="ico" transform="translate(-12 -12)"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g></g>
         </g>
-        <g class="mine" transform="translate(664 228)">
-          <rect class="sh" x="8" y="8" width="292" height="104" rx="24"/><rect class="box" width="292" height="104" rx="24"/>
-          <text x="146" y="36">Спасает и учит</text><text class="lbl" x="146" y="74">рождение свыше</text>
+        <g class="mine" transform="translate(660 228)">
+          <rect class="sh" x="8" y="8" width="276" height="104" rx="24"/><rect class="box" width="276" height="104" rx="24"/>
+          <text x="138" y="36">Спасает и учит</text><text class="lbl" x="138" y="74">рождение свыше</text>
           <g transform="translate(6 0)"><circle class="who god" r="24"/><g class="ico" transform="translate(-12 -12)"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></g></g>
         </g>
-        <g class="mine" transform="translate(1006 228)">
-          <rect class="sh" x="8" y="8" width="284" height="104" rx="24"/><rect class="box" width="284" height="104" rx="24"/>
-          <text x="142" y="36">Держится Слова</text><text class="lbl" x="142" y="74">выбор каждый день</text>
+        <g class="mine" transform="translate(986 228)">
+          <rect class="sh" x="8" y="8" width="300" height="104" rx="24"/><rect class="box" width="300" height="104" rx="24"/>
+          <text x="150" y="36">Держится Слова</text><text class="lbl" x="150" y="74">выбор каждый день</text>
           <g transform="translate(6 0)"><circle class="who" r="24"/><g class="ico" transform="translate(-12 -12)"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g></g>
         </g>
-        <g class="mine" transform="translate(1340 228)">
-          <rect class="sh" x="8" y="8" width="314" height="104" rx="24"/><rect class="box" width="314" height="104" rx="24"/>
-          <text x="157" y="36">Царство Божье</text><text class="lbl" x="157" y="74">суд только о награде</text>
+        <g class="mine" transform="translate(1336 228)">
+          <rect class="sh" x="8" y="8" width="318" height="104" rx="24"/><rect class="box" width="318" height="104" rx="24"/>
+          <text x="159" y="36">Царство Божье</text><text class="lbl" x="159" y="74">суд только о награде</text>
           <g transform="translate(6 0)"><circle class="who god" r="24"/><g class="ico" transform="translate(-12 -12)"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></g></g>
         </g>
 
         <g class="clash" transform="translate(292 376)">
-          <rect class="sh" x="8" y="8" width="322" height="104" rx="24"/><rect class="box" width="322" height="104" rx="24"/>
-          <text class="lbl" x="161" y="32">Исав</text><text x="161" y="68">не принял Христа</text>
+          <rect class="sh" x="8" y="8" width="318" height="104" rx="24"/><rect class="box" width="318" height="104" rx="24"/>
+          <text class="lbl" x="159" y="32">Исав</text><text x="159" y="68">не принял Христа</text>
           <g transform="translate(6 0)"><circle class="who" r="24"/><g class="ico" transform="translate(-12 -12)"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g></g>
         </g>
-        <g class="clash" transform="translate(664 376)">
-          <rect class="sh" x="8" y="8" width="292" height="104" rx="24"/><rect class="box" width="292" height="104" rx="24"/>
-          <text x="146" y="36">Стучится</text><text class="lbl" x="146" y="74">до конца жизни</text>
+        <g class="clash" transform="translate(660 376)">
+          <rect class="sh" x="8" y="8" width="276" height="104" rx="24"/><rect class="box" width="276" height="104" rx="24"/>
+          <text x="138" y="36">Стучится</text><text class="lbl" x="138" y="74">до конца жизни</text>
           <g transform="translate(6 0)"><circle class="who god" r="24"/><g class="ico" transform="translate(-12 -12)"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></g></g>
         </g>
-        <g class="clash" transform="translate(1006 376)">
-          <rect class="sh" x="8" y="8" width="284" height="104" rx="24"/><rect class="box" width="284" height="104" rx="24"/>
-          <text x="142" y="36">Отказывает</text><text class="lbl" x="142" y="74">не принимает</text>
+        <g class="clash" transform="translate(986 376)">
+          <rect class="sh" x="8" y="8" width="300" height="104" rx="24"/><rect class="box" width="300" height="104" rx="24"/>
+          <text x="150" y="36">Отказывает</text><text class="lbl" x="150" y="74">не принимает</text>
           <g transform="translate(6 0)"><circle class="who" r="24"/><g class="ico" transform="translate(-12 -12)"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g></g>
         </g>
-        <g class="clash" transform="translate(1340 376)">
-          <rect class="sh" x="8" y="8" width="314" height="104" rx="24"/><rect class="box" width="314" height="104" rx="24"/>
-          <text x="157" y="36">Суд</text><text class="lbl" x="157" y="74">осуждён заслуженно</text>
+        <g class="clash" transform="translate(1336 376)">
+          <rect class="sh" x="8" y="8" width="318" height="104" rx="24"/><rect class="box" width="318" height="104" rx="24"/>
+          <text x="159" y="36">Суд</text><text class="lbl" x="159" y="74">осуждён заслуженно</text>
           <g transform="translate(6 0)"><circle class="who god" r="24"/><g class="ico" transform="translate(-12 -12)"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></g></g>
         </g>
 
-        <g transform="translate(48 528)">
-          <circle class="who god" r="18"/><text class="lbl start" x="32" y="0">действует Бог</text>
-          <circle class="who" cx="300" r="18"/><text class="lbl start" x="332" y="0">действует человек</text>
+        <g transform="translate(54 534)">
+          <circle class="who god" r="24"/><g class="ico" transform="translate(-12 -12)"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></g>
+          <text class="lbl start" x="36" y="0">действует Бог</text>
+          <g transform="translate(290 0)"><circle class="who" r="24"/><g class="ico" transform="translate(-12 -12)"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g></g>
+          <text class="lbl start" x="326" y="0">действует человек</text>
         </g>
       </svg>
     </figure>
@@ -1224,23 +1396,25 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
       <h3>Всеобщая</h3>
       <p>Хранит грешника, чтобы он не умер</p>
     </div>
-    <span class="step" aria-hidden="true">→</span>
+    <span class="step" aria-hidden="true"><svg viewBox="0 0 32 20"><path d="M2 10H16"/><path class="tip" d="M12 0 32 10 12 20z"/></svg></span>
     <div class="card">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"/><path d="M8 6v8"/></svg>
       <h3>Призывающая</h3>
       <p>Приводит благовестника, открывает сердце: появляется выбор</p>
     </div>
+    <span class="step" aria-hidden="true"><svg viewBox="0 0 32 20"><path d="M2 10H16"/><path class="tip" d="M12 0 32 10 12 20z"/></svg></span>
     <div class="choice q">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
       <b>Выбор человека</b>
       <span>принять Христа или нет</span>
     </div>
+    <span class="step" aria-hidden="true"><svg viewBox="0 0 32 20"><path d="M2 10H16"/><path class="tip" d="M12 0 32 10 12 20z"/></svg></span>
     <div class="card mine">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"/><path d="m2 15 6 6"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/></svg>
       <h3>Спасающая</h3>
       <p>Даёт веру, рождение свыше, жизнь вечную</p>
     </div>
-    <span class="step" aria-hidden="true">→</span>
+    <span class="step" aria-hidden="true"><svg viewBox="0 0 32 20"><path d="M2 10H16"/><path class="tip" d="M12 0 32 10 12 20z"/></svg></span>
     <div class="card mine">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
       <h3>Научающая</h3>
@@ -1253,15 +1427,15 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 <!-- 02-t.html -->
 <section class="slide l-section calv" id="sec-t" data-title="T — Total depravity · Полная испорченность">
   <p class="section-no" aria-hidden="true">T</p>
-  <p class="eyebrow">Total depravity</p>
+  <p class="eyebrow" lang="en">Total depravity</p>
   <h2>Полная испорченность</h2>
   <p class="lead">Человек испорчен полностью — но принять дар не значит заслужить его</p>
 </section>
 
 <section class="slide l-versus" id="t-claim">
   <div class="head">
-    <p class="eyebrow clash">T · Total depravity</p>
-    <h2>T: испорчен полностью — но принять дар не заслуга</h2>
+    <p class="eyebrow clash" lang="en">T · Total depravity</p>
+    <h2>Испорчен полностью — но принять дар не значит его заслужить</h2>
   </div>
   <div class="stack">
     <p class="agree"><span class="agree-label">Согласны: человек полностью греховен</span><span class="pill">в духе</span><span class="pill">в душе</span><span class="pill">в теле</span></p>
@@ -1269,8 +1443,9 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
       <div class="card calv">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>
         <p class="side-label">Кальвинизм</p>
-        <h3>Принять = заслужить</h3>
-        <p>Если спасение зависит от принятия, человек <mark class="calv">внёс свой вклад</mark>: это уже заслуга дел, а не одна благодать.</p>
+        <h3>Тогда решающее&nbsp;— в&nbsp;человеке</h3>
+        <p>Если принятие решает исход и само не даровано Богом, спасение <mark class="calv">зависит от человека</mark>. А вера — дар</p>
+        <div class="refs"><span class="chip ref">Еф&nbsp;2:8</span><span class="chip ref">1&nbsp;Кор&nbsp;4:7</span></div>
       </div>
       <div class="tension"><span class="tension-mark" aria-hidden="true">≠</span><span class="tension-label">не сходится</span></div>
       <div class="card mine">
@@ -1280,13 +1455,13 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
         <p>Весь подарок — от Дарящего. Протянуть руку и <mark class="mine">взять</mark> — не значит его заработать.</p>
       </div>
     </div>
-    <p class="note q"><span class="chip q">вопрос</span> Принять подарок от дарящего — это заслуга дел?</p>
+    <p class="note q"><span class="chip q">вопрос</span> Откуда берётся само принятие: это дар или вклад человека?</p>
   </div>
 </section>
 
 <section class="slide" id="t-john-1">
   <div class="head">
-    <p class="eyebrow mine">T · Total depravity</p>
+    <p class="eyebrow mine" lang="en">T · Total depravity</p>
     <h2>Принять — наше, родиться — от Бога</h2>
   </div>
   <div class="quote-grid visual">
@@ -1320,9 +1495,11 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
           <text class="lbl" x="280" y="88">«от Бога родились»</text>
           <g transform="translate(6 0)"><circle class="who god" r="24"/><g class="ico" transform="translate(-12 -12)"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></g></g>
         </g>
-        <g transform="translate(48 612)">
-          <circle class="who god" r="18"/><text class="lbl start" x="32" y="0">действует Бог</text>
-          <circle class="who" cx="280" r="18"/><text class="lbl start" x="312" y="0">действует человек</text>
+        <g transform="translate(54 612)">
+          <circle class="who god" r="24"/><g class="ico" transform="translate(-12 -12)"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></g>
+          <text class="lbl start" x="36" y="0">действует Бог</text>
+          <g transform="translate(270 0)"><circle class="who" r="24"/><g class="ico" transform="translate(-12 -12)"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g></g>
+          <text class="lbl start" x="306" y="0">действует человек</text>
         </g>
       </svg>
     </figure>
@@ -1331,10 +1508,9 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 
 <section class="slide" id="t-covenants">
   <div class="head">
-    <p class="eyebrow mine">T · Total depravity</p>
+    <p class="eyebrow mine" lang="en">T · Total depravity</p>
     <h2>Заветы безусловны и условны одновременно</h2>
   </div>
-  <!-- The quote is laid out on a balance: its subject on the beam, its two halves on the pans. Verified against soteria.ru/s3590/3/ (ch. «Понятие завета»); the opening word «Фактически» is cut. -->
   <figure class="balance visual">
     <svg class="beam" viewBox="0 0 1680 190" aria-hidden="true">
       <path d="M340 56H1340"/>
@@ -1360,7 +1536,7 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 
 <section class="slide" id="t-calvinist-texts">
   <div class="head">
-    <p class="eyebrow calv">T · Total depravity</p>
+    <p class="eyebrow calv" lang="en">T · Total depravity</p>
     <h2>Тексты, с которых начинают кальвинисты, говорят о человеке до призыва</h2>
   </div>
   <div class="stack">
@@ -1385,11 +1561,10 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
         </figure>
       </div>
       <div class="lane-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
-      <!-- QUESTION FOR OWNER: this reply is assembled from the model (ODP S2.6), the author did not write a reply to these four texts himself. Confirm it is what he would say. -->
       <div class="card mine answer">
         <p class="side-label">Моё прочтение</p>
         <h3>И модель с этим согласна</h3>
-        <p>Духовно человек <mark class="mine">не может сам найти Бога</mark> и спастись.</p>
+        <p>Сам, без благодати, человек <mark class="mine">не может найти Бога</mark> и спастись.</p>
         <p class="dispute"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg><span>Спор о другом: можно ли <b>противиться</b> благодати, которая открывает сердце.</span></p>
       </div>
     </div>
@@ -1400,29 +1575,30 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 <!-- 03-u.html -->
 <section class="slide l-section calv" id="sec-u" data-title="U — Unconditional election · Безусловное избрание">
   <p class="section-no" aria-hidden="true">U</p>
-  <p class="eyebrow">Unconditional election</p>
+  <p class="eyebrow" lang="en">Unconditional election</p>
   <h2>Безусловное избрание</h2>
   <p class="lead">Бог избирает по предузнанию: Он заранее знает, кто примет Христа</p>
 </section>
 
 <section class="slide" id="u-foreknowledge">
   <div class="head">
-    <p class="eyebrow mine">U · Unconditional election</p>
+    <p class="eyebrow mine" lang="en">U · Unconditional election</p>
     <h2>Избраны «по предведению Бога Отца»</h2>
   </div>
   <div class="stack">
     <div class="peter visual">
       <figure class="verse big card mine">
-        <blockquote><q>Пётр, Апостол Иисуса Христа, пришельцам… <mark class="mine">избранным</mark>, <mark class="mine">по&nbsp;предведению</mark> Бога Отца, при освящении от Духа…</q></blockquote>
+        <blockquote><q>Петр, Апостол Иисуса Христа, пришельцам… <mark class="mine">избранным</mark>, <mark class="mine">по&nbsp;предведению</mark> Бога Отца, при освящении от Духа…</q></blockquote>
         <figcaption><span class="chip ref">1&nbsp;Пет&nbsp;1:1–2</span><span class="chip mine">моё прочтение</span></figcaption>
       </figure>
       <div class="card mine greek">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
         <p class="side-label">По-гречески</p>
         <p class="word" lang="el">κατὰ πρόγνωσιν</p>
-        <p>πρόγνωσις — предведение</p>
+        <p><span lang="el">πρόγνωσις</span> — предведение</p>
       </div>
     </div>
+    <p class="note mine same-word">„Предведение“ <span class="chip ref">1&nbsp;Пет&nbsp;1:2</span> и „предузнал“ <span class="chip ref">Рим&nbsp;8:29</span> — одно слово: <b lang="el">πρόγνωσις / προγινώσκω</b></p>
     <div class="card paul">
       <p class="lineup"><span class="chip ref">Рим&nbsp;8:29–30</span><q>кого Он <mark class="mine">предузнал</mark>, тем и предопределил…</q></p>
       <ol class="chain">
@@ -1434,37 +1610,60 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 
 <section class="slide l-debate" id="u-foreknow-covenant">
   <div class="head">
-    <p class="eyebrow">U · Unconditional election</p>
+    <p class="eyebrow" lang="en">U · Unconditional election</p>
     <h2>«Предузнать = вступить в завет»?</h2>
   </div>
-  <!-- QUESTION FOR OWNER: the reply (ODP S13.3) is only 1 Pet 1:1-2 with «πρόγνωσις» inserted. A Calvinist will answer that πρόγνωσις is the noun of the same verb as «предузнал» in Rom 8:29 and read it relationally too. Does the author want to say why it cannot mean «отношения завета» here? Also: the second half of the objection («не вижу, что Бог заранее знал выбор Исава») has no separate reply in the source. -->
   <div class="lanes">
     <div class="card lane claim">
-      <span class="lane-tag">Тезис</span>
+      <div class="refs"><span class="lane-tag">Тезис</span><span class="chip ref">Рим&nbsp;8:29</span></div>
       <p class="eq"><b>«предузнал»</b><span>=&nbsp;заранее знал выбор</span></p>
-      <p class="said"><q>кого Он <mark class="mine">предузнал</mark>, тем и предопределил</q></p>
-      <div class="refs"><span class="chip ref">Рим&nbsp;8:29</span></div>
+      <p class="said"><q>кого Он <mark class="mine">предузнал</mark>, тем и&nbsp;предопределил</q></p>
     </div>
     <div class="lane-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
     <div class="card lane objection">
-      <span class="lane-tag">Возражение</span>
+      <div class="refs"><span class="lane-tag">Возражение</span><span class="chip calv">кальвинизм</span><span class="chip ref">Быт&nbsp;4:1</span></div>
       <p class="eq"><b>«предузнал»</b><span class="nw">= вошёл в завет</span></p>
       <p><mark class="calv">Познать, как Адам Еву</mark>: войти в отношения завета. А что Бог заранее знал выбор Исава, в Писании не видно — это логический скачок.</p>
-      <div class="refs"><span class="chip calv">кальвинизм</span><span class="chip ref">Быт&nbsp;4:1</span></div>
     </div>
     <div class="lane-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
     <div class="card lane rebuttal">
-      <span class="lane-tag">Ответ</span>
+      <div class="refs"><span class="lane-tag">Ответ</span><span class="chip ref">1&nbsp;Пет&nbsp;1:1–2</span></div>
       <p class="eq"><b lang="el">πρόγνωσις</b><span class="nw">= предведение</span></p>
       <p class="said"><q>избранным, <mark class="mine">по&nbsp;предведению</mark> Бога Отца</q></p>
-      <div class="refs"><span class="chip ref">1&nbsp;Пет&nbsp;1:1–2</span></div>
+      <p class="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>О выборе Исава — следующий слайд</p>
     </div>
+  </div>
+</section>
+
+<section class="slide" id="u-esau-choice">
+  <div class="head">
+    <p class="eyebrow mine" lang="en">U · Unconditional election</p>
+    <h2>Выбор Исава в&nbsp;Писании виден&nbsp;— и&nbsp;Бог сказал о&nbsp;нём заранее</h2>
+  </div>
+  <div class="stack">
+    <div class="esau visual">
+      <figure class="card before">
+        <p class="who-line"><svg viewBox="-27 -27 54 54" aria-hidden="true"><circle class="who god" r="24"/><g class="ico" transform="translate(-12 -12)"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></g></svg><b>Бог сказал заранее</b><span class="side-label">до рождения братьев</span></p>
+        <blockquote><q>…два различных народа произойдут из утробы твоей… и <mark>больший будет служить меньшему</mark></q></blockquote>
+        <figcaption><span class="chip ref">Быт&nbsp;25:23</span></figcaption>
+      </figure>
+      <div class="chose mine">
+        <p class="who-line"><svg viewBox="-27 -27 54 54" aria-hidden="true"><circle class="who" r="24"/><g class="ico" transform="translate(-12 -12)"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g></svg><b>Исав выбрал</b></p>
+        <ol>
+          <li class="card mine"><q>…и он ел и пил, и встал и пошел; и <mark class="mine">пренебрег</mark> Исав первородство</q><span class="chip ref">Быт&nbsp;25:34</span></li>
+          <li class="card mine"><q>…за одну снедь <mark class="mine">отказался</mark> от своего первородства</q><span class="chip ref">Евр&nbsp;12:16</span></li>
+          <li class="card mine"><q>…<mark class="mine">возненавидел</mark> Исав Иакова… я убью Иакова, брата моего</q><span class="chip ref">Быт&nbsp;27:41</span></li>
+          <li class="card mine"><q>Исав <mark class="mine">взял</mark> себе жен из дочерей Ханаанских…</q><span class="chip ref">Быт&nbsp;36:2</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="note mine"><span class="chip mine">моё прочтение</span> Исав знал, что такое первородство, — и не принял</p>
   </div>
 </section>
 
 <section class="slide" id="u-offered-choice">
   <div class="head">
-    <p class="eyebrow mine">U · Unconditional election</p>
+    <p class="eyebrow mine" lang="en">U · Unconditional election</p>
     <h2>Бог предлагает выбор — и отвечает человек</h2>
   </div>
   <div class="stack">
@@ -1472,7 +1671,7 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
       <figure class="verse card mine">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5z"/><path d="M22 19H2"/></svg>
         <h3>Избери</h3>
-        <blockquote><q>…жизнь и смерть <mark>предложил</mark> я тебе, благословение и проклятие. <mark class="mine">Избери</mark> жизнь, дабы жил ты и потомство твоё</q></blockquote>
+        <blockquote><q>…жизнь и смерть <mark>предложил</mark> я тебе, благословение и проклятие. <mark class="mine">Избери</mark> жизнь, дабы жил ты и потомство твое</q></blockquote>
         <figcaption><span class="chip ref">Втор&nbsp;30:19</span></figcaption>
       </figure>
       <figure class="verse card mine">
@@ -1484,7 +1683,7 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
       <figure class="verse card mine">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg>
         <h3>Искали</h3>
-        <blockquote><q>…<mark>назначив</mark> предопределённые времена и пределы их обитанию, дабы они <mark class="mine">искали</mark> Бога, не ощутят ли Его и не найдут ли…</q></blockquote>
+        <blockquote><q>…<mark>назначив</mark> предопределенные времена и пределы их обитанию, дабы они <mark class="mine">искали</mark> Бога, не ощутят ли Его и не найдут ли…</q></blockquote>
         <figcaption><span class="chip ref">Деян&nbsp;17:26–27</span></figcaption>
       </figure>
     </div>
@@ -1494,18 +1693,17 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 
 <section class="slide" id="u-god-opens">
   <div class="head">
-    <p class="eyebrow mine">U · Unconditional election</p>
+    <p class="eyebrow mine" lang="en">U · Unconditional election</p>
     <h2>Человек принимает, но сердце открывает Бог</h2>
   </div>
   <div class="stack">
     <figure class="forkflow">
-      <svg viewBox="0 0 1680 540" role="img" aria-label="В трёх текстах сначала действует Бог (даёт, отверзает ум, отверзает сердце), затем человек: приходит, уразумевает, внимает">
+      <svg viewBox="0 0 1680 554" role="img" aria-label="В трёх текстах сначала действует Бог (даёт, отверзает ум, отверзает сердце), затем человек: приходит, уразумевает, внимает">
         <defs><marker id="u-god-opens-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="tip" d="M0 0 10 5 0 10z"/></marker></defs>
         <path class="arrow" d="M924 40H976" marker-end="url(#u-god-opens-tip)"/>
         <path class="arrow" d="M924 170H976" marker-end="url(#u-god-opens-tip)"/>
         <path class="arrow" d="M924 300H976" marker-end="url(#u-god-opens-tip)"/>
         <path class="arrow" d="M924 430H976" marker-end="url(#u-god-opens-tip)"/>
-        <!-- the chain: who acts first, who acts second -->
         <g class="hd" transform="translate(236 0)">
           <rect class="sh" x="8" y="8" width="670" height="80" rx="40"/><rect class="box" width="670" height="80" rx="40"/>
           <text x="335" y="40">Бог открывает</text>
@@ -1514,7 +1712,6 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
           <rect class="sh" x="8" y="8" width="660" height="80" rx="40"/><rect class="box" width="660" height="80" rx="40"/>
           <text x="330" y="40">Человек принимает</text>
         </g>
-        <!-- Ин 6:65 -->
         <g class="ref" transform="translate(2 142)"><rect width="200" height="56" rx="28"/><text x="100" y="28">Ин 6:65</text></g>
         <g transform="translate(236 118)">
           <rect class="sh" x="8" y="8" width="670" height="104" rx="24"/><rect class="box" width="670" height="104" rx="24"/>
@@ -1526,7 +1723,6 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
           <text class="qt" x="330" y="52">«<tspan class="key">прийти</tspan> ко Мне»</text>
           <g transform="translate(6 0)"><circle class="who" r="24"/><g class="ico" transform="translate(-12 -12)"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g></g>
         </g>
-        <!-- Лк 24:45 -->
         <g class="ref" transform="translate(2 272)"><rect width="200" height="56" rx="28"/><text x="100" y="28">Лк 24:45</text></g>
         <g transform="translate(236 248)">
           <rect class="sh" x="8" y="8" width="670" height="104" rx="24"/><rect class="box" width="670" height="104" rx="24"/>
@@ -1538,11 +1734,10 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
           <text class="qt" x="330" y="52">«к <tspan class="key">уразумению</tspan> Писаний»</text>
           <g transform="translate(6 0)"><circle class="who" r="24"/><g class="ico" transform="translate(-12 -12)"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g></g>
         </g>
-        <!-- Деян 16:14 -->
         <g class="ref" transform="translate(2 402)"><rect width="200" height="56" rx="28"/><text x="100" y="28">Деян 16:14</text></g>
         <g transform="translate(236 378)">
           <rect class="sh" x="8" y="8" width="670" height="104" rx="24"/><rect class="box" width="670" height="104" rx="24"/>
-          <text class="qt" x="335" y="52">«Господь <tspan class="key">отверз сердце</tspan> её»</text>
+          <text class="qt" x="335" y="52">«Господь <tspan class="key">отверз сердце</tspan> ее»</text>
           <g transform="translate(6 0)"><circle class="who god" r="24"/><g class="ico" transform="translate(-12 -12)"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></g></g>
         </g>
         <g class="mine" transform="translate(990 378)">
@@ -1550,9 +1745,9 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
           <text class="qt" x="330" y="52">«<tspan class="key">внимать</tspan> тому, что говорил Павел»</text>
           <g transform="translate(6 0)"><circle class="who" r="24"/><g class="ico" transform="translate(-12 -12)"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g></g>
         </g>
-        <g transform="translate(260 520)">
-          <circle class="who god" r="18"/><text class="lbl start" x="32" y="0">действует Бог</text>
-          <circle class="who" cx="730" r="18"/><text class="lbl start" x="762" y="0">действует человек</text>
+        <g transform="translate(262 528)">
+          <circle class="who god" r="24"/><g class="ico" transform="translate(-12 -12)"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></g><text class="lbl start" x="38" y="0">действует Бог</text>
+          <g transform="translate(754 0)"><circle class="who" r="24"/><g class="ico" transform="translate(-12 -12)"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g><text class="lbl start" x="38" y="0">действует человек</text></g>
         </g>
       </svg>
     </figure>
@@ -1562,14 +1757,14 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 
 <section class="slide" id="u-calvinist-1">
   <div class="head">
-    <p class="eyebrow calv">U · Unconditional election</p>
-    <h2>Кальвинистские тексты: Рим&nbsp;9, Деян&nbsp;13:48, Ин&nbsp;15:16, 2&nbsp;Тим&nbsp;1:9</h2>
+    <p class="eyebrow calv" lang="en">U · Unconditional election</p>
+    <h2>Бог избирает Сам&nbsp;— но&nbsp;по&nbsp;предузнанию выбора человека</h2>
   </div>
   <div class="readings visual">
     <div class="readings-head"><span class="chip calv">кальвинизм</span><span class="chip mine">моё прочтение</span></div>
     <div class="row">
       <p class="calv">Бог сам решает, кому быть каким сосудом</p>
-      <div class="text"><span class="chip ref">Рим&nbsp;9:15–21</span><q>один сосуд для <mark class="calv">почётного</mark> употребления, а другой — для <mark class="calv">низкого</mark></q></div>
+      <div class="text"><span class="chip ref">Рим&nbsp;9:15–21</span><q>один сосуд для <mark class="calv">почетного</mark> употребления, а другой для <mark class="calv">низкого</mark></q></div>
       <p class="mine">Да, Бог использует всех; но избрание — по предузнанию</p>
     </div>
     <div class="row">
@@ -1583,23 +1778,59 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
       <p class="mine">Избрал, потому что предузнал. К ученичеству, не к спасению: среди них и Иуда</p>
     </div>
     <div class="row">
-      <p class="calv">Основание — изволение Бога, а не что-то в человеке</p>
+      <p class="calv">Основание — изволение Бога, а не что-либо в человеке</p>
       <div class="text"><span class="chip ref">2&nbsp;Тим&nbsp;1:9</span><q>не по делам нашим, но по Своему <mark class="calv">изволению</mark> и благодати</q></div>
       <p class="mine">Да, по благодати; но предузнан выбор, а не будущие дела</p>
     </div>
   </div>
 </section>
 
+<section class="slide" id="u-romans-9">
+  <div class="head">
+    <p class="eyebrow calv" lang="en">U · Unconditional election</p>
+    <h2>Рим&nbsp;9:11–13 — об&nbsp;избрании народа и&nbsp;рода завета, не&nbsp;о&nbsp;спасении отдельных людей</h2>
+  </div>
+  <div class="spot visual">
+    <div class="proof">
+      <figure class="verse card calv">
+        <blockquote><q>…когда они <mark class="calv">еще не родились</mark> и не сделали ничего доброго или худого (дабы изволение Божие в избрании происходило <mark class="calv">не от дел, но от Призывающего</mark>), сказано было ей: больший будет в порабощении у меньшего, как и написано: Иакова Я возлюбил, а Исава возненавидел</q></blockquote>
+        <figcaption><span class="chip ref">Рим&nbsp;9:11–13</span></figcaption>
+      </figure>
+      <div class="card calv reading">
+        <p class="side-label">Кальвинизм</p>
+        <p>Избрание — до рождения, не от дел и не от выбора человека</p>
+      </div>
+    </div>
+    <div class="reply">
+      <span class="chip mine">моё прочтение</span>
+      <ul class="icon-list">
+        <li class="card mine">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="22" x2="2" y1="6" y2="6"/><line x1="22" x2="2" y1="18" y2="18"/><line x1="6" x2="6" y1="2" y2="22"/><line x1="18" x2="18" y1="2" y2="22"/></svg>
+          <div><p>Контекст Рим&nbsp;9–11 — <mark class="mine">избрание целых народов</mark>, а не спасение отдельных людей: не все в Израиле спасены, хотя весь народ избран, чтобы через него пришёл Христос</p><p class="support"><span class="chip ref">Быт&nbsp;25:23</span><q>два различных народа</q></p></div>
+        </li>
+        <li class="card mine">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.086 18.412A2 2 0 0 1 12.67 19H5v-7.672a2 2 0 0 1 .586-1.414L11.75 3.75a6 6 0 1 1 8.49 8.49z"/><path d="M16 8 2 22"/><path d="M17.488 15H9"/></svg>
+          <div><p>Бог предузнал, кто примет спасение, и <mark class="mine">Сам распределил души в истории</mark>: кому когда родиться. Род завета до Христа Он составил из тех, кто сохранит Благую весть</p></div>
+        </li>
+        <li class="card mine">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"/><path d="M12 12v3"/></svg>
+          <div><p>Род завета прошёл через младшего, а не через первородного: <mark class="mine">не по заслугам</mark>. Так и в Новом Завете — в основном через язычников</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="slide" id="u-calvinist-2">
   <div class="head">
-    <p class="eyebrow calv">U · Unconditional election</p>
-    <h2>Кальвинистские тексты: Мф&nbsp;11, Мф&nbsp;13, Мф&nbsp;20</h2>
+    <p class="eyebrow calv" lang="en">U · Unconditional election</p>
+    <h2>Бог призывает, когда захочет, — а&nbsp;противятся люди сами</h2>
   </div>
   <div class="readings visual">
     <div class="readings-head"><span class="chip calv">кальвинизм</span><span class="chip mine">моё прочтение</span></div>
     <div class="row">
       <p class="calv">Кому открыть, а от кого утаить, решает благоволение Отца</p>
-      <div class="text"><span class="chip ref">Мф&nbsp;11:25–26</span><q>Ты <mark class="calv">утаил</mark> сие от мудрых… и <mark class="calv">открыл</mark> то младенцам… таково было Твоё <mark class="calv">благоволение</mark></q></div>
+      <div class="text"><span class="chip ref">Мф&nbsp;11:25–26</span><q>Ты <mark class="calv">утаил</mark> сие от мудрых… и <mark class="calv">открыл</mark> то младенцам… таково было Твое <mark class="calv">благоволение</mark></q></div>
       <p class="mine"><span class="ctx"><span class="chip ref">Мф&nbsp;11:20</span><q>они <mark class="mine">не покаялись</mark></q></span>Сами не покаялись, хотя Он явил благодать: противиться можно</p>
     </div>
     <div class="row">
@@ -1609,26 +1840,26 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
     </div>
     <div class="row">
       <p class="calv">Бог властен в Своём: избирает, кого хочет</p>
-      <div class="text"><span class="chip ref">Мф&nbsp;20:15–16</span><q>разве я не <mark class="calv">властен</mark> в своём делать, что хочу?… много званых, а мало <mark class="calv">избранных</mark></q></div>
-      <p class="mine">Бог может призвать к Спасению молодым или стариком, как захочет</p>
+      <div class="text"><span class="chip ref">Мф&nbsp;20:15–16</span><q>разве я не <mark class="calv">властен</mark> в своем делать, что хочу?… много званых, а мало <mark class="calv">избранных</mark></q></div>
+      <p class="mine">Бог может призвать к спасению в молодости или в старости — как захочет</p>
     </div>
   </div>
 </section>
 
 <section class="slide" id="u-calvinist-3">
   <div class="head">
-    <p class="eyebrow calv">U · Unconditional election</p>
-    <h2>Кальвинистские тексты: Втор&nbsp;7 и&nbsp;10, Лк&nbsp;4, Лев&nbsp;16</h2>
+    <p class="eyebrow calv" lang="en">U · Unconditional election</p>
+    <h2>Израиль избран к&nbsp;работе, не&nbsp;к&nbsp;спасению; вдова и&nbsp;Нееман — предузнаны</h2>
   </div>
   <div class="readings visual">
     <div class="readings-head"><span class="chip calv">кальвинизм</span><span class="chip mine">моё прочтение</span></div>
     <div class="row">
       <p class="calv">Избрал не за численность: причина только в Себе</p>
       <div class="text"><span class="chip ref">Втор&nbsp;7:7;&nbsp;10:14–15</span><q><mark class="calv">Не потому</mark>, чтобы вы были многочисленнее… <mark class="calv">избрал вас</mark>, семя их… из всех народов</q></div>
-      <p class="mine">Народ от Авраама: генеалогия завета. Авель принял, Каин нет; Иаков принял, Исав нет. Избрание к работе, не к спасению</p>
+      <p class="mine">Народ от Авраама: генеалогия завета. Авель принял, Каин — нет; Иаков принял, Исав — нет. Избрание к работе, не к спасению</p>
     </div>
     <div class="row">
-      <p class="calv">К одной вдове и одному прокажённому — избранные единицы</p>
+      <p class="calv">К одной вдове и одному прокажённому — избраны лишь единицы</p>
       <div class="text"><span class="chip ref">Лк&nbsp;4:25–27</span><q><mark class="calv">ни к одной</mark> из них не был послан Илия… <mark class="calv">кроме Неемана</mark> Сириянина</q></div>
       <p class="mine">Вдова и Нееман были <mark class="mine">предузнаны</mark></p>
     </div>
@@ -1643,7 +1874,7 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 <!-- 03-u2.html -->
 <section class="slide l-versus" id="u-almighty">
   <div class="head">
-    <p class="eyebrow clash">U · Unconditional election</p>
+    <p class="eyebrow clash" lang="en">U · Unconditional election</p>
     <h2>«Свобода хоть в одном выборе — и Бог не всемогущ». Почему?</h2>
   </div>
   <div class="stack">
@@ -1657,7 +1888,7 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
     </div>
     <div class="versus">
       <div class="card calv">
-        <p class="side-label">Реформатское учение</p>
+        <p class="side-label">Кальвинизм</p>
         <p class="hold"><svg viewBox="-27 -27 54 54" aria-hidden="true"><circle class="who god" r="24"/><g class="ico" transform="translate(-12 -12)"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></g></svg><span>Бог держит</span><i aria-hidden="true">→</i><b>бессмертие души</b></p>
         <p>Душа бессмертна не сама по себе: Бог <mark class="calv">непрерывно поддерживает</mark> её бытие.</p>
         <p class="refs"><span class="chip ref">1&nbsp;Тим&nbsp;6:16</span><q>единый имеющий бессмертие</q></p>
@@ -1677,23 +1908,29 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 
 <section class="slide l-quote" id="u-calvin-decree">
   <div class="head">
-    <p class="eyebrow calv">U · Unconditional election</p>
+    <p class="eyebrow calv" lang="en">U · Unconditional election</p>
     <h2>Кальвин: Адам пал, потому что Бог так постановил</h2>
   </div>
-  <!-- Wording checked against a secondary citation of the Russian edition (Кальвин Ж. Наставление в христианской вере. М., 1998. Т. 2. С. 410, as quoted in Е. Н. Пушков, «Увядающий тюльпан», Google Books) and against Beveridge's English III.23.8; the primary Russian text itself was not reachable. -->
   <div class="quote-grid visual">
-    <figure class="quote calv">
-      <blockquote>Первый человек пал потому, что <mark class="calv">Бог постановил</mark> это необходимым. Но почему Он так постановил — об этом мы <mark class="calv">ничего не знаем</mark>»</blockquote>
-      <figcaption><span class="chip ref">Жан Кальвин</span> «Наставление в христианской вере», III.23.8</figcaption>
-    </figure>
+    <div class="said">
+      <figure class="quote calv">
+        <blockquote>Первый человек пал потому, что <mark class="calv">Бог постановил</mark> это необходимым. Но почему Он так постановил — об этом мы <mark class="calv">ничего не знаем</mark>»</blockquote>
+        <figcaption><span class="chip ref">Жан Кальвин</span> «Наставление в христианской вере», III.23.8</figcaption>
+      </figure>
+      <figure class="card calv caveat">
+        <figcaption><span class="side-label">Кальвин тут же оговаривает</span><span class="chip ref">III.23.8</span></figcaption>
+        <blockquote><q>Итак, человек преткнулся потому, что это было постановлено Богом; но преткнулся он <mark class="calv">из-за собственных пороков</mark></q></blockquote>
+      </figure>
+    </div>
     <div class="decree">
       <p class="step calv"><svg viewBox="-27 -27 54 54" aria-hidden="true"><circle class="who god" r="24"/><g class="ico" transform="translate(-12 -12)"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></g></svg>Бог</p>
       <p class="by calv"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381"/><path d="m16 16 6-6"/><path d="m21.5 10.5-8-8"/><path d="m8 8 6-6"/><path d="m8.5 7.5 8 8"/></svg>постановил</p>
       <p class="step"><svg viewBox="-27 -27 54 54" aria-hidden="true"><circle class="who" r="24"/><g class="ico" transform="translate(-12 -12)"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g></svg>Адам пал</p>
-      <p class="by" aria-hidden="true"></p>
+      <p class="by calv">а вина — на человеке</p>
       <div class="card commentary q">
         <span class="chip q">вопрос</span>
         <h3>Тогда кто автор греха?</h3>
+        <p>Бог постановил — а вина на человеке. Как это совместить?</p>
       </div>
     </div>
   </div>
@@ -1701,48 +1938,66 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 
 <section class="slide" id="u-adam">
   <div class="head">
-    <p class="eyebrow q">U · Unconditional election</p>
+    <p class="eyebrow q" lang="en">U · Unconditional election</p>
     <h2>Был ли у Адама выбор?</h2>
   </div>
   <div class="stack">
     <figure class="forkflow">
-      <svg viewBox="0 0 1680 330" role="img" aria-label="Адам согрешил. Либо его выбор был недетерминирован — и тогда чем это отличается от моей модели; либо Бог устроил так, что он не мог не пасть — и тогда автор греха Бог">
+      <svg viewBox="0 0 1680 488" role="img" aria-label="Адам согрешил. Вариант А: его выбор не был задан Богом заранее — тогда чем это отличается от моей модели. Вариант Б: Бог устроил так, что он не мог не пасть — тогда автор греха Бог. Вариант В, компатибилизм: Бог предопределил, но Адам согрешил свободно, грех от воли твари — и Бавинк признаёт, что у греха нет происхождения, есть только начало">
         <defs><marker id="u-adam-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="tip" d="M0 0 10 5 0 10z"/></marker></defs>
-        <path class="arrow" d="M378 140C440 140 400 82 462 82" marker-end="url(#u-adam-tip)"/>
-        <path class="arrow" d="M378 172C440 172 400 230 462 230" marker-end="url(#u-adam-tip)"/>
-        <path class="arrow" d="M1074 82H1136" marker-end="url(#u-adam-tip)"/>
-        <path class="arrow" d="M1074 230H1136" marker-end="url(#u-adam-tip)"/>
-        <g transform="translate(24 96)">
-          <rect class="sh" x="8" y="8" width="334" height="120" rx="24"/><rect class="box" width="334" height="120" rx="24"/>
-          <text x="167" y="60">Адам согрешил</text>
+        <path class="arrow" d="M308 192C346 192 328 84 366 84" marker-end="url(#u-adam-tip)"/>
+        <path class="arrow" d="M308 210H366" marker-end="url(#u-adam-tip)"/>
+        <path class="arrow" d="M308 228C346 228 328 378 366 378" marker-end="url(#u-adam-tip)"/>
+        <path class="arrow" d="M946 84H978" marker-end="url(#u-adam-tip)"/>
+        <path class="arrow" d="M946 210H978" marker-end="url(#u-adam-tip)"/>
+        <path class="arrow" d="M946 378H978" marker-end="url(#u-adam-tip)"/>
+        <g transform="translate(24 154)">
+          <rect class="sh" x="8" y="8" width="270" height="112" rx="24"/><rect class="box" width="270" height="112" rx="24"/>
+          <text class="main" x="135" y="56">Адам согрешил</text>
         </g>
-        <g transform="translate(476 16)">
-          <rect class="sh" x="8" y="8" width="580" height="132" rx="24"/><rect class="box" width="580" height="132" rx="24"/>
-          <text class="lbl start" x="64" y="34">ВАРИАНТ А</text>
-          <text class="start" x="64" y="84">выбор был недетерминирован</text>
+        <g transform="translate(380 26)">
+          <rect class="sh" x="8" y="8" width="552" height="116" rx="24"/><rect class="box" width="552" height="116" rx="24"/>
+          <text class="lbl start" x="42" y="28">ВАРИАНТ А</text>
+          <text class="main start" x="42" y="62">выбор недетерминирован:</text>
+          <text class="start" x="42" y="94">не задан Богом заранее</text>
           <g transform="translate(6 0)"><circle class="who" r="24"/><g class="ico" transform="translate(-12 -12)"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g></g>
         </g>
-        <g transform="translate(476 164)">
-          <rect class="sh" x="8" y="8" width="580" height="132" rx="24"/><rect class="box" width="580" height="132" rx="24"/>
-          <text class="lbl start" x="64" y="34">ВАРИАНТ Б</text>
-          <text class="start" x="64" y="84">Бог устроил: не мог не пасть</text>
+        <g class="mine" transform="translate(992 26)">
+          <rect class="sh" x="8" y="8" width="664" height="116" rx="24"/><rect class="box" width="664" height="116" rx="24"/>
+          <text class="main" x="332" y="58">Чем это отличается от моей модели?</text>
+        </g>
+        <g transform="translate(380 162)">
+          <rect class="sh" x="8" y="8" width="552" height="96" rx="24"/><rect class="box" width="552" height="96" rx="24"/>
+          <text class="lbl start" x="42" y="28">ВАРИАНТ Б</text>
+          <text class="main start" x="42" y="64">Бог устроил: не мог не пасть</text>
           <g transform="translate(6 0)"><circle class="who god" r="24"/><g class="ico" transform="translate(-12 -12)"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></g></g>
         </g>
-        <g class="mine" transform="translate(1150 16)">
-          <rect class="sh" x="8" y="8" width="498" height="132" rx="24"/><rect class="box" width="498" height="132" rx="24"/>
-          <text x="249" y="47">Чем это отличается</text>
-          <text x="249" y="87">от моей модели?</text>
+        <g class="clash" transform="translate(992 162)">
+          <rect class="sh" x="8" y="8" width="664" height="96" rx="24"/><rect class="box" width="664" height="96" rx="24"/>
+          <text class="main" x="332" y="48">Тогда автор греха — Бог</text>
         </g>
-        <g class="clash" transform="translate(1150 164)">
-          <rect class="sh" x="8" y="8" width="498" height="132" rx="24"/><rect class="box" width="498" height="132" rx="24"/>
-          <text x="249" y="47">Тогда автор греха —</text>
-          <text x="249" y="87">Бог</text>
+        <g class="calv" transform="translate(380 278)">
+          <rect class="sh" x="8" y="8" width="552" height="200" rx="24"/><rect class="box" width="552" height="200" rx="24"/>
+          <text class="lbl start" x="96" y="32">ВАРИАНТ В · КОМПАТИБИЛИЗМ</text>
+          <text class="main start" x="42" y="80">Бог предопределил, но Адам</text>
+          <text class="main start" x="42" y="118">согрешил свободно:</text>
+          <text class="start" x="42" y="160">грех — от воли твари</text>
+          <g transform="translate(6 0)"><circle class="who god" r="24"/><g class="ico" transform="translate(-12 -12)"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></g></g>
+          <g transform="translate(58 0)"><circle class="who" r="24"/><g class="ico" transform="translate(-12 -12)"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g></g>
         </g>
-        <g transform="translate(48 266)">
-          <circle class="who god" r="18"/><text class="lbl start" x="32" y="0">действует Бог</text>
+        <g class="calv" transform="translate(992 278)">
+          <rect class="sh" x="8" y="8" width="664" height="200" rx="24"/><rect class="box" width="664" height="200" rx="24"/>
+          <text class="lbl start" x="36" y="28">БАВИНК ПРИЗНАЁТ</text>
+          <text class="main start" x="36" y="66">«У греха нет происхождения</text>
+          <text class="main start" x="36" y="102">в собственном смысле,</text>
+          <text class="main start" x="36" y="138">есть только начало»</text>
+          <text class="cite start" x="36" y="176">Г. Бавинк, „Реформатская догматика“, т. 3, § 36</text>
         </g>
-        <g transform="translate(48 310)">
-          <circle class="who" r="18"/><text class="lbl start" x="32" y="0">действует человек</text>
+        <g transform="translate(52 364)">
+          <circle class="who god" r="24"/><g class="ico" transform="translate(-12 -12)"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></g><text class="lbl start" x="38" y="0">действует Бог</text>
+        </g>
+        <g transform="translate(52 424)">
+          <circle class="who" r="24"/><g class="ico" transform="translate(-12 -12)"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g><text class="lbl start" x="38" y="0">действует человек</text>
         </g>
       </svg>
     </figure>
@@ -1754,14 +2009,13 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
       <div class="lane-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
       <figure class="verse card clash">
         <blockquote><q>Выбор, <mark class="clash">который Ты мне дал</mark>, он дал мне от дерева, и я ел</q></blockquote>
-        <figcaption><span class="chip clash">та же отговорка</span> если к греху предопределил Бог</figcaption>
+        <figcaption><span class="chip clash">та же отговорка</span> если Бог предопределил его ко греху</figcaption>
       </figure>
     </div>
-    <p class="note q"><span class="chip q">вопрос</span> Какой вариант выбирает кальвинизм?</p>
+    <p class="note q"><span class="chip q">вопрос</span> Как „Бог постановил“ (Кальвин) согласуется с „нет происхождения“ (Бавинк)?</p>
   </div>
 </section>
 
-<!-- QUESTION FOR OWNER: ODP S15.5 quotes the opponent's whole statement; the reply «это тоже выбор» is the plan's reading of why the author disagrees, not his own words. -->
 <section class="slide l-versus" id="u-choose-not-to-choose">
   <div class="head">
     <p class="eyebrow clash">U · Unconditional election</p>
@@ -1788,14 +2042,14 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 <!-- 04-l.html -->
 <section class="slide l-section calv" id="sec-l" data-title="L — Limited atonement · Ограниченное искупление">
   <p class="section-no" aria-hidden="true">L</p>
-  <p class="eyebrow">Limited atonement</p>
+  <p class="eyebrow" lang="en">Limited atonement</p>
   <h2>Ограниченное искупление</h2>
   <p class="lead">Христос умер за всех — но действенна жертва для тех, кто верит</p>
 </section>
 
 <section class="slide l-cards" id="l-whole-world">
   <div class="head">
-    <p class="eyebrow mine">L · Limited atonement</p>
+    <p class="eyebrow mine" lang="en">L · Limited atonement</p>
     <h2>Христос — умилостивление за грехи всего мира</h2>
   </div>
   <div class="cards cols-2">
@@ -1824,8 +2078,8 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 
 <section class="slide" id="l-calvinist">
   <div class="head">
-    <p class="eyebrow calv">L · Limited atonement</p>
-    <h2>«Своих», «церковь», «нас»&nbsp;— не значит «только их»</h2>
+    <p class="eyebrow calv" lang="en">L · Limited atonement</p>
+    <h2>«Своих», «Церковь», «нас»&nbsp;— не значит «только их»</h2>
   </div>
   <div class="stack">
     <figure class="forkflow">
@@ -1840,7 +2094,6 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
           <text class="ring" x="430" y="362">для верующих</text>
           <g class="tag"><rect class="box" x="2" y="2" width="262" height="48" rx="24"/><circle class="dot" cx="28" cy="26" r="9"/><text class="start" x="48" y="27">моё прочтение</text></g>
         </g>
-        <!-- one bracket gathers the five texts, one arrow points at the inner circle -->
         <path class="arrow" d="M764 104H752Q740 104 740 116V468Q740 480 752 480H764M740 198H764M740 386H764"/>
         <path class="arrow" d="M764 292H600" marker-end="url(#l-calvinist-tip)"/>
         <g class="calv">
@@ -1874,8 +2127,8 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 
 <section class="slide l-flow" id="l-all-rise">
   <div class="head">
-    <p class="eyebrow mine">L · Limited atonement</p>
-    <h2>Как в Адаме все умирают, так во Христе все оживут</h2>
+    <p class="eyebrow mine" lang="en">L · Limited atonement</p>
+    <h2>Как в Адаме все умирают, так во Христе все оживут <span class="chip ref">1&nbsp;Кор&nbsp;15:22</span></h2>
   </div>
   <div class="stack">
     <ol class="flow">
@@ -1890,12 +2143,12 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
         <span class="chip ref">1&nbsp;Кор&nbsp;15:23</span>
       </li>
       <li class="card mine">
-        <h3>А потом&nbsp;— все остальные</h3>
+        <h3>Все остальные&nbsp;— на суд</h3>
         <p><q>…смерть и ад <mark class="mine">отдали мертвых</mark>, которые были в них; и судим был <mark class="mine">каждый</mark> по делам своим</q></p>
         <span class="refs"><span class="chip ref">Откр&nbsp;20:13</span><span class="chip mine">моё прочтение</span></span>
       </li>
     </ol>
-    <p class="note mine"><span class="chip ref">1&nbsp;Кор&nbsp;15:22</span> В Адаме — все без исключения. Благодаря жертве Христа оживут тоже все</p>
+    <p class="note mine"><span>Воскреснут все: одни&nbsp;— для жизни со Христом, другие&nbsp;— для осуждения (вторая смерть)</span><span class="chip ref">Ин&nbsp;5:28–29</span><span class="chip ref">Откр&nbsp;20:14</span></p>
   </div>
 </section>
 
@@ -1905,21 +2158,21 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
   <div class="options">
     <div class="card option calv"><b>КАЛЬВИНИЗМ</b><p>Если Бог хотел спасти всех, но не все спасутся, значит, Крест Христа&nbsp;— провал.</p></div>
     <div class="card option q"><b>ВСТРЕЧНЫЙ ВОПРОС</b><p>Тогда почему Бог допустил грехопадение? Это тоже проигрыш Бога.</p></div>
-    <div class="card option mine"><b>МОЁ ПРОЧТЕНИЕ</b><p>Так нельзя ставить вопрос. Поставь его Бог так: «все должны быть со Мной»,&nbsp;— все бы были, <mark class="mine">как роботы</mark>.</p></div>
+    <div class="card option mine"><b>МОЁ ПРОЧТЕНИЕ</b><p>Так нельзя ставить вопрос. Поставь Бог вопрос так: «все должны быть со Мной»,&nbsp;— все бы были, <mark class="mine">как роботы</mark>.</p></div>
   </div>
 </section>
 
 <!-- 05-i.html -->
 <section class="slide l-section calv" id="sec-i" data-title="I — Irresistible grace · Неотразимая благодать">
   <p class="section-no" aria-hidden="true">I</p>
-  <p class="eyebrow">Irresistible grace</p>
+  <p class="eyebrow" lang="en">Irresistible grace</p>
   <h2>Неотразимая благодать</h2>
   <p class="lead">Бог зовёт и открывает сердце — но человек может воспротивиться</p>
 </section>
 
 <section class="slide l-versus" id="i-resist">
   <div class="head">
-    <p class="eyebrow clash">I · Irresistible grace</p>
+    <p class="eyebrow clash" lang="en">I · Irresistible grace</p>
     <h2>«Хотел Я… и вы не захотели»</h2>
   </div>
   <div class="stack">
@@ -1956,9 +2209,34 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
   </div>
 </section>
 
+<section class="slide" id="i-two-wills">
+  <div class="head">
+    <p class="eyebrow calv" lang="en">I · Irresistible grace</p>
+    <h2>Кальвинизм отвечает: у&nbsp;Бога воля заповеди и воля изволения</h2>
+  </div>
+  <div class="stack">
+    <div class="cards cols-2">
+      <div class="card calv">
+        <h3>Воля заповеди</h3>
+        <p class="def">Чего Бог желает и требует</p>
+        <p class="cite"><span class="chip ref">1&nbsp;Тим&nbsp;2:4</span><q>хочет, чтобы все люди спаслись</q></p>
+        <p class="cite"><span class="chip ref">Мф&nbsp;23:37</span><q>хотел Я собрать… и вы не захотели</q></p>
+        <p class="verdict"><svg viewBox="0 0 120 48" aria-hidden="true"><path d="M4 24H74"/><path d="m60 10 14 14-14 14"/><path class="wall" d="M96 4V44"/></svg>Ей можно противиться</p>
+      </div>
+      <div class="card calv">
+        <h3>Воля изволения</h3>
+        <p class="def">Что Бог постановил: спасти избранных</p>
+        <p class="cite"><span class="chip ref">Еф&nbsp;1:11</span><q>Совершающего все по изволению воли Своей</q></p>
+        <p class="verdict"><svg viewBox="0 0 120 48" aria-hidden="true"><path d="M4 24H88"/><path d="m74 10 14 14-14 14"/><circle class="goal" cx="106" cy="24" r="10"/></svg>Она исполняется всегда</p>
+      </div>
+    </div>
+    <p class="note q"><span class="chip q">вопрос</span><span>Может ли Бог желать одного, а постановить противоположное?</span></p>
+  </div>
+</section>
+
 <section class="slide" id="i-calling">
   <div class="head">
-    <p class="eyebrow mine">I · Irresistible grace</p>
+    <p class="eyebrow mine" lang="en">I · Irresistible grace</p>
     <h2>Призыв слышат многие, принимают немногие</h2>
   </div>
   <div class="calling visual">
@@ -2006,9 +2284,46 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
   </div>
 </section>
 
+<section class="slide" id="i-two-calls">
+  <div class="head">
+    <p class="eyebrow calv" lang="en">I · Irresistible grace</p>
+    <h2>Кальвинизм отвечает: призыв внешний и призыв действенный</h2>
+  </div>
+  <div class="stack">
+    <div class="calls visual">
+      <figure class="forkflow">
+        <svg viewBox="0 0 560 464" role="img" aria-label="Два вложенных круга: внешний призыв слышат многие, действенный призыв внутри него приводит избранных">
+          <g class="calv">
+            <circle class="sh" cx="236" cy="236" r="220"/><circle class="box outer" cx="228" cy="228" r="220"/>
+            <text class="ring" x="228" y="70">слышат многие</text>
+            <g class="many"><circle cx="72" cy="200" r="10"/><circle cx="58" cy="262" r="10"/><circle cx="80" cy="335" r="10"/><circle cx="128" cy="150" r="10"/><circle cx="228" cy="128" r="10"/><circle cx="328" cy="150" r="10"/><circle cx="384" cy="200" r="10"/><circle cx="398" cy="262" r="10"/><circle cx="384" cy="318" r="10"/></g>
+            <circle class="inner-sh" cx="235" cy="297" r="124"/><circle class="box inner" cx="228" cy="290" r="124"/>
+            <text class="ring" x="228" y="262">избранные</text>
+            <text class="ring" x="228" y="302">приходят</text>
+            <g class="few"><circle cx="190" cy="356" r="10"/><circle cx="228" cy="372" r="10"/><circle cx="266" cy="356" r="10"/></g>
+          </g>
+          <path class="arrow" d="M400 108H560"/><circle class="pin" cx="400" cy="108" r="9"/>
+          <path class="arrow" d="M318 330Q332 356 372 356H560"/><circle class="pin" cx="318" cy="330" r="9"/>
+        </svg>
+      </figure>
+      <div class="card calv">
+        <h3>Внешний призыв</h3>
+        <p>Проповедь. Слышат многие, отвергнуть можно</p>
+        <p class="refs"><span class="chip ref">Мф&nbsp;22:14</span><span class="chip ref">Деян&nbsp;7:51</span></p>
+      </div>
+      <div class="card calv">
+        <h3>Действенный призыв</h3>
+        <p>Дух возрождает избранного, и тот непременно приходит</p>
+        <p class="refs"><span class="chip ref">Ин&nbsp;6:37,&nbsp;44</span><span class="chip ref">Рим&nbsp;8:30</span><q>кого призвал, тех и оправдал</q></p>
+      </div>
+    </div>
+    <p class="note q"><span class="chip q">вопрос</span><span>Призывающая благодать, которая «открывает сердце»,&nbsp;— это внешний призыв или уже действенный?</span></p>
+  </div>
+</section>
+
 <section class="slide" id="i-calvinist">
   <div class="head">
-    <p class="eyebrow calv">I · Irresistible grace</p>
+    <p class="eyebrow calv" lang="en">I · Irresistible grace</p>
     <h2>«Всё, что даёт Мне Отец, придёт»&nbsp;— это о предузнанных</h2>
   </div>
   <div class="readings visual">
@@ -2016,7 +2331,7 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
     <div class="row">
       <p class="calv">Кого Отец дал Сыну, тот придёт непременно</p>
       <div class="text"><span class="chip ref">Ин&nbsp;6:37</span><q>Все, что <mark class="calv">дает Мне Отец</mark>, ко Мне придет</q><q>приходящего ко Мне <mark class="mine">не изгоню вон</mark></q></div>
-      <p class="mine">Это про предузнанных</p>
+      <p class="mine">Это о предузнанных</p>
     </div>
     <div class="row">
       <p class="calv">Данное Отцом Христос не погубит</p>
@@ -2026,23 +2341,22 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
     <div class="row">
       <p class="calv">Привлечённый Отцом приходит всегда</p>
       <div class="text"><span class="chip ref">Ин&nbsp;6:44–45</span><q>если не <mark class="calv">привлечет</mark> его Отец</q><q>Всякий… научившийся, приходит ко Мне</q></div>
-      <p class="mine">И это&nbsp;— про предузнанных</p>
+      <p class="mine">И это&nbsp;— о предузнанных</p>
     </div>
   </div>
-  <!-- QUESTION FOR OWNER: ODP S20 has two replies (S20.2, S20.3) for the whole of Jn 6:37-45; "Это про предузнанных" is repeated for 6:44-45 because the author wrote no separate reply to "если не привлечет его Отец". -->
 </section>
 
 <!-- 06-p.html -->
 <section class="slide l-section calv" id="sec-p" data-title="P — Perseverance of the saints · Стойкость святых">
   <p class="section-no" aria-hidden="true">P</p>
-  <p class="eyebrow">Perseverance of the saints</p>
+  <p class="eyebrow" lang="en">Perseverance of the saints</p>
   <h2>Стойкость святых</h2>
   <p class="lead">Спасение можно потерять — поэтому его хранят до конца</p>
 </section>
 
 <section class="slide" id="p-can-fall">
   <div class="head">
-    <p class="eyebrow mine">P · Perseverance of the saints</p>
+    <p class="eyebrow mine" lang="en">P · Perseverance of the saints</p>
     <h2>Писание предупреждает: отпасть можно</h2>
   </div>
   <div class="stack">
@@ -2065,8 +2379,8 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 
 <section class="slide" id="p-can-fall-2">
   <div class="head">
-    <p class="eyebrow mine">P · Perseverance of the saints</p>
-    <h2>Ещё четыре предупреждения: отпали, уклонится, изглажу из книги</h2>
+    <p class="eyebrow mine" lang="en">P · Perseverance of the saints</p>
+    <h2>Ещё четыре предупреждения: отпали, уклонится, грех к смерти, изглажу из книги</h2>
   </div>
   <div class="stack">
     <div class="cards cols-2">
@@ -2092,7 +2406,7 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 
 <section class="slide" id="p-keep">
   <div class="head">
-    <p class="eyebrow mine">P · Perseverance of the saints</p>
+    <p class="eyebrow mine" lang="en">P · Perseverance of the saints</p>
     <h2>Спасение нужно хранить до конца</h2>
   </div>
   <div class="stack">
@@ -2129,7 +2443,7 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 
 <section class="slide" id="p-if-only">
   <div class="head">
-    <p class="eyebrow mine">P · Perseverance of the saints</p>
+    <p class="eyebrow mine" lang="en">P · Perseverance of the saints</p>
     <h2>«Если только пребываете»: обещание стоит рядом с условием</h2>
   </div>
   <div class="stack">
@@ -2172,7 +2486,7 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 
 <section class="slide" id="p-process">
   <div class="head">
-    <p class="eyebrow mine">P · Perseverance of the saints</p>
+    <p class="eyebrow mine" lang="en">P · Perseverance of the saints</p>
     <h2>Оправданы — спасаемся — спасёмся</h2>
   </div>
   <div class="stack">
@@ -2184,12 +2498,14 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
         <span class="chip ref">Рим&nbsp;5:9</span>
       </li>
       <li class="mine">
+        <svg class="tense-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h14"/><path class="tip" d="M14 5.5 23 12l-9 6.5z"/></svg>
         <span class="tense">настоящее · процесс</span>
         <b>спаса<i>ем</i>ся</b>
         <p><q>…для погиба<mark class="mine">ющих</mark> юродство есть, а для нас, спаса<mark class="mine">емых</mark>, — сила Божия</q></p>
         <span class="refs"><span class="chip ref">1&nbsp;Кор&nbsp;1:18</span><span class="chip ref">2&nbsp;Кор&nbsp;2:15</span></span>
       </li>
       <li>
+        <svg class="tense-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h14"/><path class="tip" d="M14 5.5 23 12l-9 6.5z"/></svg>
         <span class="tense">будущее</span>
         <b>спас<i>ёмся</i></b>
         <p><q>…<mark class="mine">спасемся</mark> Им от гнева</q></p>
@@ -2212,7 +2528,7 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 
 <section class="slide" id="p-regain">
   <div class="head">
-    <p class="eyebrow mine">P · Perseverance of the saints</p>
+    <p class="eyebrow mine" lang="en">P · Perseverance of the saints</p>
     <h2>Отпавшие могут быть привиты снова</h2>
   </div>
   <div class="stack">
@@ -2235,8 +2551,7 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
         <text class="label mine-label" x="1340" y="396">привьются снова</text>
         <text class="label mine-label" x="1290" y="44">если не пребудут в неверии</text>
       </svg>
-      <!-- QUESTION FOR OWNER: ODP S26.2 says only «Пример Адама»; what exactly does Adam's example show here? -->
-      <figcaption><span class="chip ref">Рим&nbsp;11:23</span><span class="chip mine">пример Адама</span></figcaption>
+      <figcaption><span class="chip ref">Рим&nbsp;11:23</span></figcaption>
     </figure>
     <p class="note mine">«Если не пребудут в неверии» — Бог силен опять привить отпавших</p>
   </div>
@@ -2244,8 +2559,8 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 
 <section class="slide" id="p-calvinist">
   <div class="head">
-    <p class="eyebrow">P · Perseverance of the saints</p>
-    <h2>Кальвинистские тексты о сохранении</h2>
+    <p class="eyebrow calv" lang="en">P · Perseverance of the saints</p>
+    <h2>Бог хранит от внешних сил — но сам человек может уйти</h2>
   </div>
   <div class="readings visual">
     <div class="readings-head"><span class="chip calv">кальвинизм</span><span class="chip mine">моё прочтение</span></div>
@@ -2272,33 +2587,63 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
   </div>
 </section>
 
+<section class="slide" id="p-not-of-us">
+  <div class="head">
+    <p class="eyebrow calv" lang="en">P · Perseverance of the saints</p>
+    <h2>Кальвинизм отвечает: «они не были наши»</h2>
+  </div>
+  <div class="answers visual">
+    <div class="verse card calv">
+      <blockquote><q>Они вышли от нас, но <mark class="calv">не были наши</mark>: ибо если бы они были наши, то остались бы с&nbsp;нами</q></blockquote>
+      <span class="chip ref">1&nbsp;Ин&nbsp;2:19</span>
+      <h3>Отпавшие не были рождены свыше</h3>
+    </div>
+    <div class="card calv means">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+      <p>Предупреждения — средство, которым Бог удерживает избранных,</p>
+      <h3>а не описание того, что с ними случится</h3>
+    </div>
+    <div class="verse card calv">
+      <blockquote><q>…ни высота, ни глубина, <mark class="calv">ни другая какая тварь</mark> не может отлучить нас от любви Божией…</q></blockquote>
+      <span class="chip ref">Рим&nbsp;8:39</span>
+      <h3>Значит, и сам человек</h3>
+    </div>
+    <p class="note q"><span class="chip q">вопрос</span><span>Были ли <q>просвещенные… причастники Духа Святаго</q> рождены свыше?</span><span class="chip ref">Евр&nbsp;6:4</span></p>
+    <p class="reply mine"><span class="chip mine">моё прочтение</span>Извне — никто; сам человек может выйти из Христа</p>
+  </div>
+</section>
+
 <section class="slide l-quote" id="p-assurance">
   <div class="head">
-    <p class="eyebrow clash">P · Perseverance of the saints</p>
-    <h2>«Не могу отпасть — значит, уверен»? Августин против</h2>
+    <p class="eyebrow clash" lang="en">P · Perseverance of the saints</p>
+    <h2>«Не могу отпасть» не даёт уверенности: кто знает, что он избран?</h2>
   </div>
-  <div class="quote-grid">
-    <figure class="quote card">
-      <blockquote><q>Ибо кто из множества верующих может <mark class="clash">с уверенностью сказать</mark>, пока он жив в этом смертном теле, что он входит в число предопределённых?</q></blockquote>
-      <figcaption>Августин, «Об укоре и благодати» (<i>De correptione et gratia</i>), гл.&nbsp;13, §&nbsp;40</figcaption>
-    </figure>
-    <div class="claims">
-      <div class="card calv">
-        <p class="side-label">Кальвинизм</p>
-        <h3>«Я не могу отпасть, поэтому у меня есть уверенность!»</h3>
-      </div>
-      <div class="card clash">
-        <p class="side-label">Августин, заглавие главы</p>
-        <h3>«Никто не может быть уверен в своём предопределении и спасении»</h3>
+  <div class="stack">
+    <div class="quote-grid visual">
+      <figure class="quote card">
+        <p class="side-label">Августин, учитель предопределения</p>
+        <blockquote>Ибо кто из множества верующих может <mark class="clash">с уверенностью сказать</mark>, пока он жив в этом смертном теле, что он входит в число предопределённых?»</blockquote>
+        <figcaption>«Об укоре и благодати» (<i lang="la">De correptione et gratia</i>), гл.&nbsp;13,&nbsp;§&nbsp;40</figcaption>
+      </figure>
+      <div class="claims">
+        <div class="card calv">
+          <p class="side-label">Кальвинизм</p>
+          <h3>«Я не могу отпасть, поэтому у меня есть уверенность!»</h3>
+        </div>
+        <div class="card clash">
+          <p class="side-label">Августин, заглавие главы</p>
+          <h3>«Никто не может быть уверен в своём предопределении и спасении»</h3>
+        </div>
       </div>
     </div>
+    <p class="note q"><span class="chip q">вопрос</span> На чём тогда стоит уверенность: на знании о своём избрании или на обетованиях?</p>
   </div>
 </section>
 
 <!-- 07-q.html -->
 <section class="slide l-section q" id="sec-q" data-title="? — Open questions · Открытые вопросы">
   <p class="section-no" aria-hidden="true">?</p>
-  <p class="eyebrow">Open questions</p>
+  <p class="eyebrow" lang="en">Open questions</p>
   <h2>Открытые вопросы</h2>
   <p class="lead">Трудные стихи о воле и три вопроса к реформатской догматике</p>
 </section>
@@ -2309,7 +2654,7 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
     <h2>Трудные стихи о воле не складываются в одну формулу</h2>
   </div>
   <div class="stack">
-  <div class="cards cols-3">
+  <div class="cards">
     <figure class="verse card q">
       <blockquote><q>Для чего, Господи, Ты <mark class="q">попустил</mark> нам совратиться с путей Твоих…</q></blockquote>
       <figcaption><span class="chip ref">Ис&nbsp;63:17</span></figcaption>
@@ -2374,27 +2719,32 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
         <p class="mine">Дух открывает сердце к пониманию Слова</p>
       </div>
     </div>
-    <figure class="verse card mine">
-      <blockquote><q>…назначив предопределенные времена и пределы их обитанию, <mark class="mine">дабы они искали Бога</mark>, не ощутят ли Его и не найдут ли…</q></blockquote>
-      <figcaption><span class="chip ref">Деян&nbsp;17:26–27</span></figcaption>
-    </figure>
-    <p class="src-chips"><span class="chip calv">Бавинк, «Реформатская догматика», т. 4</span><span class="chip mine">Модель: призывающая благодать</span></p>
+    <div class="grounds">
+      <div class="card calv">
+        <p>Не слышавшие судятся по иному мерилу (Рим&nbsp;2:12). Бог может спасти и&nbsp;без внешней проповеди&nbsp;— внутренним призывом Духа</p>
+        <span class="chip calv">Г. Бавинк, «Реформатская догматика», т.&nbsp;4, §&nbsp;54</span>
+      </div>
+      <figure class="verse card mine">
+        <blockquote><q>…назначив предопределенные времена и пределы их обитанию, <mark class="mine">дабы они искали Бога</mark>, не ощутят ли Его и не найдут ли…</q></blockquote>
+        <figcaption><span class="chip ref">Деян&nbsp;17:26–27</span><span class="chip mine">Модель: призывающая благодать</span></figcaption>
+      </figure>
+    </div>
   </div>
-  <!-- QUESTION FOR OWNER: the plum column uses only Bavinck's judgment-by-general-revelation answer (notes B(c)); the same notes say that in RD 4 ch. 18 he abstains from a firm judgment about pagans and allows the Spirit to regenerate without preaching. That abstention is not shown here (no room in two rows) — say if it should be added. -->
 </section>
 
 <section class="slide" id="q-infants">
   <div class="head">
     <p class="eyebrow q">? · Открытые вопросы</p>
-    <h2>Что делает с младенцами каждая модель?</h2>
+    <h2>Дети верующих&nbsp;— уверенность; об&nbsp;остальных&nbsp;— без твёрдого ответа</h2>
   </div>
   <div class="cards cols-2">
     <div class="card calv">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M15 12h.01"/><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/><path d="M9 12h.01"/></svg>
       <p class="side-label">Кальвинизм</p>
-      <h3>Дети верующих — уверенность; остальные — воздержание</h3>
+      <h3>Дети верующих</h3>
       <p>Дорт I.17: благочестивые родители не должны сомневаться в избрании и спасении детей, которых Бог забирает из этой жизни во младенчестве.</p>
-      <p>Об остальных Бавинк воздерживается от твёрдого суждения — в обе стороны.</p>
+      <h3>Остальные</h3>
+      <p>Об остальных Бавинк воздерживается от твёрдого суждения, не утверждая и не отрицая.</p>
       <p class="src-chips"><span class="chip ref">Дорт&nbsp;I.17</span><span class="chip calv">Бавинк, т. 4</span></p>
     </div>
     <div class="card q">
@@ -2402,7 +2752,6 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
       <p class="side-label">Вопрос к модели выбора</p>
       <h3>А что отвечает модель выбора, если выбрать человек не успел?</h3>
       <p>Обсудим: младенцы, умершие до осознанного выбора.</p>
-      <!-- QUESTION FOR OWNER: the author's sources give no answer for infants who die before a conscious choice; the right card is now a discussion question, not an answer. -->
     </div>
   </div>
 </section>
@@ -2414,34 +2763,51 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
   </div>
   <div class="stack">
     <figure class="forkflow">
-      <svg viewBox="0 0 1680 380" role="img" aria-label="Причинная цепочка: Бог держит душу в бытии каждый миг, значит, и осуждённого держит Он, поэтому вечная смерть — не инерция души, а решение Бога">
+      <svg viewBox="0 0 1680 342" role="img" aria-label="Причинная цепочка: Бог держит душу в бытии каждый миг, значит, и осуждённого держит Он, поэтому вечная смерть — не инерция души, а решение Бога">
         <defs><marker id="q-eternal-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="tip" d="M0 0 10 5 0 10z"/></marker></defs>
-        <g class="calv" transform="translate(24 70)">
-          <rect class="sh" x="8" y="8" width="480" height="220" rx="28"/><rect class="box" width="480" height="220" rx="28"/>
-          <text class="lbl" x="240" y="42">conservatio</text>
-          <text x="240" y="106">Бог держит душу</text>
-          <text x="240" y="150">в бытии каждый миг</text>
+        <g class="calv" transform="translate(2 2)">
+          <rect class="sh" x="8" y="8" width="496" height="330" rx="32"/><rect class="box" width="496" height="330" rx="32"/>
+          <text class="lbl" x="248" y="70" lang="la">conservatio</text>
+          <text x="248" y="160">Бог держит душу</text>
+          <text x="248" y="212">в бытии каждый миг</text>
         </g>
-        <path class="arrow" d="M520 180H584" marker-end="url(#q-eternal-tip)"/>
-        <g class="calv" transform="translate(600 70)">
-          <rect class="sh" x="8" y="8" width="480" height="220" rx="28"/><rect class="box" width="480" height="220" rx="28"/>
-          <text x="240" y="88">Значит, и осуждённого</text>
-          <text x="240" y="132">держит Он —</text>
-          <text x="240" y="176">каждый миг вечности</text>
+        <path class="arrow" d="M520 167H574" marker-end="url(#q-eternal-tip)"/>
+        <g class="calv" transform="translate(590 2)">
+          <rect class="sh" x="8" y="8" width="496" height="330" rx="32"/><rect class="box" width="496" height="330" rx="32"/>
+          <text x="248" y="113">Значит, и осуждённого</text>
+          <text x="248" y="165">держит Он —</text>
+          <text x="248" y="217">каждый миг вечности</text>
         </g>
-        <path class="arrow" d="M1096 180H1160" marker-end="url(#q-eternal-tip)"/>
-        <g class="clash" transform="translate(1176 70)">
-          <rect class="sh" x="8" y="8" width="480" height="220" rx="28"/><rect class="box" width="480" height="220" rx="28"/>
-          <text x="240" y="66">Вечная смерть —</text>
-          <text x="240" y="110">не инерция души,</text>
-          <text x="240" y="154">а решение Бога</text>
+        <path class="arrow" d="M1108 167H1162" marker-end="url(#q-eternal-tip)"/>
+        <g class="clash" transform="translate(1178 2)">
+          <rect class="sh" x="8" y="8" width="494" height="330" rx="32"/><rect class="box" width="494" height="330" rx="32"/>
+          <text x="247" y="113">Вечная смерть —</text>
+          <text x="247" y="165">не инерция души,</text>
+          <text x="247" y="217">а решение Бога</text>
         </g>
       </svg>
     </figure>
     <p class="verse-chip"><span class="chip ref">1&nbsp;Тим&nbsp;6:16</span><q><mark>единый имеющий бессмертие</mark></q></p>
     <p class="note q"><span class="chip q">вопрос</span> Совместимо ли это с «Бог хочет, чтобы все люди спаслись»? <span class="chip ref">1&nbsp;Тим&nbsp;2:4</span></p>
   </div>
-  <!-- QUESTION FOR OWNER: the author's notes raise this tension but do not state his answer. -->
+</section>
+
+<section class="slide" id="closing">
+  <div class="head">
+    <p class="eyebrow">Итог</p>
+    <h2>Каждый пункт <span lang="en">TULIP</span> встречает тексты, которые читает с&nbsp;натяжкой</h2>
+  </div>
+  <div class="stack">
+    <ol class="tulip visual" aria-label="Пять пунктов TULIP и по одному решающему тексту к каждому">
+      <li><b lang="en">T</b><span class="chip ref">Ин&nbsp;1:12</span></li>
+      <li><b lang="en">U</b><span class="chip ref">1&nbsp;Пет&nbsp;1:2</span></li>
+      <li><b lang="en">L</b><span class="chip ref">1&nbsp;Ин&nbsp;2:2</span></li>
+      <li><b lang="en" class="serif">I</b><span class="chip ref">Мф&nbsp;23:37</span></li>
+      <li><b lang="en">P</b><span class="chip ref">Евр&nbsp;3:14</span></li>
+    </ol>
+    <p class="note mine"><span class="chip mine">моё прочтение</span><span>Модель: избрание по предузнанию; благодать, которой можно противиться; спасение, которое нужно хранить</span></p>
+    <p class="note q"><span class="chip q">вопрос</span><span>Какой текст модель читает хуже, чем кальвинизм?</span></p>
+  </div>
 </section>
 
 <section class="slide l-credits" id="sources" data-no-headline>
@@ -2454,9 +2820,9 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
     <div><dt>Писание</dt><dd>Синодальный перевод</dd></div>
     <div><dt>Жан Кальвин</dt><dd>«Наставление в христианской вере», III.23.8</dd></div>
     <div><dt>Джеймс Джордан</dt><dd>«Введение в библейскую теологию»</dd></div>
-    <div><dt>Августин</dt><dd>«Об укоре и благодати» (<i>De correptione et gratia</i>)</dd></div>
-    <div><dt>Герман Бавинк</dt><dd>«Реформатская догматика», т. 3–4</dd></div>
-    <div><dt>Собор в Дорте</dt><dd>Дортские каноны</dd></div>
+    <div><dt>Августин</dt><dd>«Об укоре и благодати» (<i lang="la">De correptione et gratia</i>)</dd></div>
+    <div><dt>Герман Бавинк</dt><dd>«Реформатская догматика», т.&nbsp;3, §&nbsp;36; т.&nbsp;4, §&nbsp;54</dd></div>
+    <div><dt>Дортский синод</dt><dd>Дортские каноны, I.17</dd></div>
   </dl>
 </section>
 

@@ -1,4 +1,4 @@
-/* u-almighty: the Calvinist argument as a chain, then the same "God sustains it" move applied to immortality and to freedom */
+/* u-almighty: the Calvinist argument as a chain, then the same "God sustains it" move applied to immortality and to freedom; four type sizes: 54 / 32 / 28 / 24 */
 #u-almighty { gap: 50px; }
 #u-almighty .stack { gap: 30px; }
 #u-almighty .argument { position: relative; }
@@ -9,40 +9,47 @@
 #u-almighty .chain b { font: inherit; font-weight: 800; }
 #u-almighty .versus { grid-template-columns: 1fr 170px 1fr; }
 #u-almighty .versus .card { min-width: 0; min-height: 0; justify-content: flex-start; gap: 16px; padding: 26px 32px; }
-#u-almighty .hold { display: flex; align-items: center; gap: 14px; font: 700 26px/1.1 var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
+#u-almighty .hold { display: flex; align-items: center; gap: 14px; font: 700 28px/1.1 var(--font-display); letter-spacing: -.02em; white-space: nowrap; }
 #u-almighty .hold svg { width: 58px; height: 58px; flex: none; }
 #u-almighty .hold .who { fill: var(--ink); stroke: var(--ink); stroke-width: 3; }
 #u-almighty .hold .ico { fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-#u-almighty .hold i { font: 700 36px/1 var(--font-body); }
+#u-almighty .hold i { font: 700 32px/1 var(--font-body); }
 #u-almighty .hold b { padding: 12px 18px; border: var(--border-w) solid var(--ink); border-radius: 999px; background: var(--c-tint); color: var(--ink); font-weight: 700; }
 #u-almighty .refs { display: flex; align-items: center; gap: 16px; font-size: 28px; line-height: 1.25; font-weight: 600; }
 #u-almighty .refs .chip { align-self: center; flex: none; }
 #u-almighty .verdict { margin-top: auto; padding-top: 18px; border-top: var(--border-w) solid var(--ink); font-size: 28px; line-height: 1.3; font-weight: 600; color: var(--ruby-ink); }
-#u-almighty .note { display: flex; align-items: center; gap: 20px; font-size: 34px; font-weight: 600; }
+#u-almighty .note { display: flex; align-items: center; gap: 20px; font-size: 32px; font-weight: 700; }
 #u-almighty .note .chip { align-self: center; flex: none; }
 
-/* u-calvin-decree: the quote left; right, what it says as a chain (God decreed -> Adam fell) that ends in the question */
-#u-calvin-decree .quote-grid { grid-template-columns: 1fr 540px; gap: 72px; }
-#u-calvin-decree .quote { padding-top: 104px; }
-#u-calvin-decree .quote::before { top: -46px; font-size: 170px; }
-#u-calvin-decree .quote blockquote { font-size: 52px; line-height: 1.24; }
+/* u-calvin-decree: the quote and Calvin's own qualification left; right, both as a chain (God decreed -> Adam fell -> the guilt is man's) that ends in the question */
+#u-calvin-decree { gap: 36px; }
+#u-calvin-decree .quote-grid { grid-template-columns: 1fr 560px; grid-template-rows: minmax(0, 1fr); gap: 72px; align-items: stretch; }
+#u-calvin-decree .said { display: flex; flex-direction: column; justify-content: space-between; gap: 30px; }
+#u-calvin-decree .quote { padding-top: 92px; }
+#u-calvin-decree .quote::before { top: -34px; font-size: 150px; }
+#u-calvin-decree .quote blockquote { font-size: 46px; line-height: 1.24; }
+#u-calvin-decree .caveat { margin: 0; padding: 24px 32px 28px; gap: 14px; background: var(--c-tint); }
+#u-calvin-decree .caveat figcaption { display: flex; align-items: center; gap: 16px; }
+#u-calvin-decree .caveat .chip { align-self: center; }
+#u-calvin-decree .caveat blockquote { margin: 0; font-size: 32px; line-height: 1.3; font-weight: 600; text-wrap: balance; }
 #u-calvin-decree .quote mark { font-weight: inherit; }
 #u-calvin-decree .quote figcaption { display: flex; align-items: center; gap: 16px; font: 500 var(--fs-small)/1.3 var(--font-body); color: var(--ink-2); }
 #u-calvin-decree .quote figcaption .chip { align-self: center; flex: none; }
 #u-calvin-decree .decree { display: flex; flex-direction: column; align-items: stretch; }
-#u-calvin-decree .step { display: flex; align-items: center; gap: 20px; padding: 20px 28px; border: var(--border-w) solid var(--ink); border-radius: 24px; background: var(--c-tint, #FFFFFF); box-shadow: 7px 7px 0 var(--c, var(--ink)); font: 700 38px/1.1 var(--font-display); letter-spacing: -.02em; }
+#u-calvin-decree .step { display: flex; align-items: center; gap: 20px; padding: 14px 28px; border: var(--border-w) solid var(--ink); border-radius: 24px; background: var(--c-tint, #FFFFFF); box-shadow: 7px 7px 0 var(--c, var(--ink)); font: 700 38px/1.1 var(--font-display); letter-spacing: -.02em; }
 #u-calvin-decree .step svg { width: 62px; height: 62px; flex: none; }
 #u-calvin-decree .step .who { fill: #FFFFFF; stroke: var(--ink); stroke-width: 3; }
 #u-calvin-decree .step .who.god { fill: var(--ink); }
 #u-calvin-decree .step .ico { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 #u-calvin-decree .step .who.god + .ico { stroke: #FFFFFF; }
 /* the link between two steps: a vertical ink line with an arrowhead, optionally labelled */
-#u-calvin-decree .by { position: relative; min-height: 96px; margin-left: 58px; padding: 14px 0 22px 44px; display: flex; align-items: center; gap: 16px; font-size: 30px; line-height: 1.2; font-weight: 700; color: var(--c-ink, var(--ink)); }
+#u-calvin-decree .by { position: relative; flex: 1; min-height: 76px; margin-left: 58px; padding: 14px 0 22px 44px; display: flex; align-items: center; gap: 16px; font-size: 32px; line-height: 1.2; font-weight: 700; color: var(--c-ink, var(--ink)); }
 #u-calvin-decree .by::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 16px; border-left: 5px solid var(--ink); }
 #u-calvin-decree .by::after { content: ""; position: absolute; left: -9px; bottom: 6px; border: 12px solid transparent; border-top: 16px solid var(--ink); border-bottom: 0; }
 #u-calvin-decree .by svg.icon { width: 56px; height: 56px; padding: 11px; border: var(--border-w) solid var(--ink); border-radius: 16px; background: var(--c-tint); color: var(--c-ink); }
-#u-calvin-decree .commentary { padding: 28px 32px 32px; gap: 16px; background: var(--c-tint); }
-#u-calvin-decree .commentary h3 { font-size: 44px; line-height: 1.1; color: var(--ink); }
+#u-calvin-decree .commentary { padding: 22px 32px 26px; gap: 12px; background: var(--c-tint); }
+#u-calvin-decree .commentary h3 { font-size: 38px; line-height: 1.12; color: var(--ink); }
+#u-calvin-decree .commentary p { font-size: 32px; line-height: 1.26; font-weight: 600; text-wrap: balance; }
 
 /* u-choose-not-to-choose: two plum cards (both are the Calvinist account), the shared verb marked in ruby */
 #u-choose-not-to-choose .stack { gap: 36px; }
@@ -52,11 +59,18 @@
 #u-choose-not-to-choose .versus .card p:not(.side-label) { font-size: 34px; line-height: 1.3; }
 #u-choose-not-to-choose .note .chip { vertical-align: middle; margin-right: 14px; }
 
-/* u-adam: the fork on top, Adam's excuse and its paraphrase side by side below, then the question */
-#u-adam .stack { gap: 26px; }
-#u-adam .blame { display: grid; grid-template-columns: 1fr 64px 1fr; gap: 18px; align-items: stretch; }
-#u-adam .blame .verse { padding: 22px 30px 24px; gap: 14px; justify-content: center; }
-#u-adam .blame blockquote { font-size: 31px; line-height: 1.28; }
-#u-adam .blame figcaption { display: flex; align-items: center; gap: 14px; font-size: 28px; line-height: 1.2; color: var(--ink-2); }
+/* u-adam: the three-way fork on top, Adam's excuse and its paraphrase side by side below, then the question */
+#u-adam { gap: 20px; }
+#u-adam .stack { gap: 16px; }
+#u-adam .forkflow text { font-size: 28px; font-weight: 500; }
+#u-adam .forkflow .main { font-size: 32px; font-weight: 600; }
+#u-adam .forkflow :is(.lbl, .cite) { font-size: 24px; font-weight: 700; letter-spacing: .04em; }
+#u-adam .forkflow .cite { font-weight: 500; letter-spacing: 0; fill: var(--ink); }
+#u-adam .blame { display: grid; grid-template-columns: .88fr 52px 1.12fr; gap: 14px; align-items: stretch; }
+#u-adam .blame .verse { padding: 16px 28px 18px; gap: 10px; justify-content: center; }
+#u-adam .blame blockquote { font-size: 28px; line-height: 1.26; }
+#u-adam .blame figcaption { display: flex; align-items: center; gap: 14px; font-size: 24px; line-height: 1.2; font-weight: 600; color: var(--ink-2); }
+#u-adam .blame figcaption .chip { padding: 8px 14px; }
 #u-adam .blame .lane-arrow { align-self: center; }
+#u-adam .note { padding: 14px 32px; font-size: 32px; font-weight: 600; }
 #u-adam .note .chip { vertical-align: middle; margin-right: 14px; }

@@ -40,15 +40,18 @@
 #p-if-only .row > div { position: relative; display: grid; align-content: center; padding: 24px 30px 14px; border: var(--border-w) solid var(--ink); border-radius: 22px; background: #FFFFFF; font-size: 32px; line-height: 1.26; font-weight: 500; text-wrap: pretty; }
 #p-if-only .row > .cond { padding-top: 14px; background: var(--c-tint); box-shadow: 7px 7px 0 var(--c); }
 #p-if-only .promise .chip { position: absolute; left: 26px; top: -25px; padding: 8px 16px; }
-/* p-devil: the two warnings under the question */
-#p-devil .option { padding: 34px 38px 30px; gap: 20px; }
-#p-devil .option blockquote { font-size: 36px; }
+/* p-devil: the two warnings fill the width under the question and reach the bottom line of the other slides */
+#p-devil { gap: 68px; }
+#p-devil .options { flex: 1; min-height: 0; max-width: none; grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 52px; }
+#p-devil .option { padding: 46px 48px 40px; gap: 28px; }
+#p-devil .option blockquote { font-size: 44px; line-height: 1.36; }
 
 /* p-process: three tenses of salvation as tiles on a time arrow; the suffix carries the tense */
 #p-process .stack { gap: 30px; }
 #p-process .tenses { flex: none; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 72px; }
 #p-process .tenses > li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 22px 28px 20px; border: var(--border-w) solid var(--ink); border-radius: var(--radius-m); background: var(--c-tint, #FFFFFF); box-shadow: 8px 8px 0 var(--c, var(--ink)); }
-#p-process .tenses > li + li::before { content: "\2192"; position: absolute; left: -62px; top: 50%; transform: translateY(-50%); font: 700 48px/1 var(--font-body); color: var(--ink); }
+#p-process .tense-arrow { position: absolute; left: -62px; top: calc(50% - 26px); width: 52px; height: 52px; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#p-process .tense-arrow .tip { fill: var(--ink); }
 #p-process .tense { font: 700 var(--fs-label)/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c-ink, var(--ink-2)); }
 #p-process .tenses b { font: 800 50px/1.1 var(--font-display); letter-spacing: -.02em; }
 #p-process .tenses b i { font-style: normal; background: var(--teal); border-radius: 8px; padding: 0 .06em; }
@@ -61,11 +64,12 @@
 #p-process .cards .verse blockquote { font-size: 30px; line-height: 1.28; }
 #p-process .note { padding: 16px 28px; font-size: 32px; }
 
-/* p-regain: olive branches make Paul's cut-off / regrafted movement visible */
-
-/* p-assurance: the primary quote is deliberately large, but must stay inside the page */
-
 #p-if-only .if { position: relative; align-self: center; justify-self: center; padding: 10px 18px; border: var(--border-w) solid var(--ink); border-radius: 999px; background: var(--teal); color: var(--ink); font: 800 26px/1 var(--font-display); }
+
+/* p-calvinist: a wider verse column keeps every row at two lines under the two-line headline */
+#p-calvinist .readings-head, #p-calvinist .readings .row { grid-template-columns: 1fr 560px 1fr; }
+#p-calvinist .readings .row > * { font-size: 30px; }
+#p-calvinist .readings mark { white-space: nowrap; }
 
 /* p-regain (redrawn): a root line, a living branch, a broken one and the same branch grafted back */
 #p-regain .stack { gap: 28px; }
@@ -87,13 +91,30 @@
 #p-regain .olive .clash-label { fill: var(--ruby-ink); }
 #p-regain .olive figcaption { display: flex; gap: 16px; align-items: center; justify-content: center; }
 
-/* p-assurance: Augustine's sentence large on the left; the claim and the chapter title it answers on the right */
-#p-assurance .quote-grid { grid-template-columns: 1.25fr 1fr; gap: 64px; }
-#p-assurance .quote { padding: 150px 44px 40px; }
-#p-assurance .quote::before { left: 36px; top: 4px; font-size: 150px; color: var(--ruby); }
-#p-assurance .quote blockquote { font-size: 44px; line-height: 1.22; }
-#p-assurance .quote mark { font-weight: inherit; }
-#p-assurance .quote figcaption { font: 500 28px/1.3 var(--font-body); color: var(--ink-2); }
-#p-assurance .claims { display: grid; gap: 40px; }
-#p-assurance .claims .card { padding: 30px 36px 34px; gap: 14px; }
-#p-assurance .claims h3 { font-size: 34px; line-height: 1.22; }
+/* p-not-of-us: three Calvinist answers as plum cards; under them the open question and, under the third, the author's existing reply */
+#p-not-of-us .answers { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); align-content: center; gap: 48px 44px; }
+#p-not-of-us .answers .card { padding: 32px 34px 30px; gap: 20px; }
+#p-not-of-us .answers blockquote { font-size: 40px; line-height: 1.3; }
+#p-not-of-us .answers h3 { margin-top: auto; padding-top: 24px; border-top: var(--border-w) solid var(--ink); font-size: 32px; line-height: 1.2; }
+#p-not-of-us .means svg.icon { width: 84px; height: 84px; padding: 17px; border: var(--border-w) solid var(--ink); border-radius: 22px; background: var(--c-tint); color: var(--c-ink); }
+#p-not-of-us .means p { font-size: 40px; line-height: 1.3; font-weight: 500; text-wrap: pretty; }
+#p-not-of-us .note { grid-column: span 2; display: flex; align-items: center; gap: 22px; font-size: 32px; }
+#p-not-of-us .note .chip { align-self: center; flex: none; }
+#p-not-of-us .reply { position: relative; align-content: center; padding: 30px 28px 18px; border: var(--border-w) solid var(--ink); border-radius: 20px; background: var(--c-tint); box-shadow: 6px 6px 0 var(--c); font-size: 32px; line-height: 1.3; font-weight: 500; text-wrap: pretty; }
+#p-not-of-us .reply::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: 48px; border-left: var(--border-w) solid var(--ink); }
+#p-not-of-us .reply .chip { position: absolute; left: 24px; top: -25px; padding: 8px 16px; }
+
+/* p-assurance: Augustine's sentence large on the left; the claim and the chapter title beside it; the open question below */
+#p-assurance .stack { gap: 36px; }
+#p-assurance .quote-grid { flex: none; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: stretch; }
+#p-assurance .quote { padding: 34px 44px 32px; gap: 22px; }
+#p-assurance .quote::before { left: 40px; top: 6px; font-size: 104px; color: var(--ruby); }
+#p-assurance .quote .side-label { min-height: 56px; padding-left: 132px; align-content: center; }
+#p-assurance .quote blockquote { font-size: 42px; line-height: 1.22; }
+#p-assurance .quote mark { font-weight: inherit; white-space: nowrap; }
+#p-assurance .quote figcaption { margin-top: auto; font: 500 28px/1.3 var(--font-body); color: var(--ink-2); }
+#p-assurance .claims { display: grid; gap: 36px; }
+#p-assurance .claims .card { padding: 28px 34px 30px; gap: 14px; justify-content: center; }
+#p-assurance .claims h3 { font-size: 32px; line-height: 1.22; }
+#p-assurance .note { display: flex; align-items: center; gap: 22px; font-size: 34px; }
+#p-assurance .note .chip { align-self: center; flex: none; }

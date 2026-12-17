@@ -6,8 +6,10 @@
 #t-claim .versus .card { min-height: 0; display: grid; grid-template-columns: 104px 1fr; gap: 14px 32px; align-content: start; padding: 38px 40px; }
 #t-claim .versus .card > svg.icon { grid-row: 1 / span 2; align-self: center; width: 104px; height: 104px; padding: 22px; border-radius: 26px; border: var(--border-w) solid var(--ink); background: var(--c-tint); color: var(--c-ink); }
 #t-claim .versus .card > .side-label { align-self: end; }
-#t-claim .versus .card > h3 { align-self: start; }
-#t-claim .versus .card > p:last-child { grid-column: 1 / -1; margin-top: 12px; }
+#t-claim .versus .card > h3 { align-self: start; font-size: 38px; }
+#t-claim .versus .card > p:not(.side-label) { grid-column: 1 / -1; margin-top: 12px; }
+#t-claim .versus mark { white-space: nowrap; }
+#t-claim .versus .card > .refs { grid-column: 1 / -1; display: flex; gap: 12px; margin-top: 6px; }
 #t-claim .note { display: flex; align-items: center; gap: 20px; font-weight: 600; }
 #t-claim .note .chip { align-self: center; flex: none; }
 
