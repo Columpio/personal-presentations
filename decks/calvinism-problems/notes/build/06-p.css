@@ -1,0 +1,99 @@
+/* p-can-fall: the strongest text large on the left, two more stacked on the right */
+#p-can-fall .fall { flex: none; display: grid; grid-template-columns: 1fr 1.12fr; gap: 40px 52px; }
+#p-can-fall .fall .verse.big { grid-row: span 2; justify-content: center; gap: var(--gap-m); }
+#p-can-fall .fall .verse.big figcaption { margin-top: 0; }
+#p-can-fall .fall .verse:not(.big) blockquote { font-size: 34px; }
+
+/* p-keep: three stations alternate above and below a road that ends at a chequered finish line */
+#p-keep .stack { gap: var(--gap-m); }
+#p-keep .path { flex: none; display: grid; grid-template-columns: repeat(4, 1fr) 44px 480px; grid-template-rows: auto 10px auto; gap: 44px 28px; }
+#p-keep .path .verse { padding: 24px 30px 22px; gap: 16px; }
+#p-keep .path .verse blockquote { font-size: 34px; line-height: 1.28; }
+#p-keep .path .st1 { grid-area: 1 / 1 / 2 / 3; }
+#p-keep .path .st2 { grid-area: 3 / 2 / 4 / 4; }
+#p-keep .path .st3 { grid-area: 1 / 3 / 2 / 5; }
+#p-keep .path .st::before { content: ""; position: absolute; left: calc(50% - 3px); top: 100%; width: 6px; height: 50px; background: var(--ink); }
+#p-keep .path .st::after { content: ""; position: absolute; left: calc(50% - 20px); top: calc(100% + 32px); width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; border: var(--border-w) solid var(--ink); z-index: 1; }
+#p-keep .path .st2::before { top: auto; bottom: 100%; }
+#p-keep .path .st2::after { top: auto; bottom: calc(100% + 32px); }
+#p-keep .path .goal { grid-area: 1 / 6 / 4 / 7; justify-content: center; gap: 14px; }
+#p-keep .path .goal blockquote { font-size: 38px; line-height: 1.24; font-weight: 600; }
+#p-keep .path .goal figcaption { margin-top: 0; }
+#p-keep .path .goal figcaption + blockquote { margin-top: 18px; }
+#p-keep .goal-tag { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; font: 700 var(--fs-label)/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--teal-ink); }
+#p-keep .goal-tag svg.icon { width: 60px; height: 60px; padding: 11px; border-radius: 18px; background: var(--teal-tint); border: var(--border-w) solid var(--ink); color: var(--ink); }
+#p-keep .finish { grid-area: 1 / 5 / 4 / 6; border: var(--border-w) solid var(--ink); border-radius: 10px; overflow: hidden; background: #FFFFFF; z-index: 1; }
+#p-keep .finish svg { display: block; fill: var(--ink); }
+#p-keep .road { grid-area: 2 / 1 / 3 / 6; height: 10px; border-radius: 5px; background: var(--ink); }
+#p-keep .road-lbl { grid-area: 3 / 1 / 4 / 2; align-self: start; font: 700 var(--fs-label)/1.2 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+#p-keep .road-lbl.end { grid-area: 3 / 4 / 4 / 5; text-align: right; color: var(--teal-ink); }
+
+/* p-if-only: what is promised (left) joined to its condition (right) by an "if" pill */
+#p-if-only .stack { gap: var(--gap-m); }
+#p-if-only .ifonly { flex: none; display: grid; gap: 34px; }
+#p-if-only .ifonly-head, #p-if-only .row { display: grid; grid-template-columns: 1fr 150px 1.15fr; align-items: stretch; }
+#p-if-only .ifonly-head > * { justify-self: start; }
+#p-if-only .ifonly-head > :last-child { grid-column: 3; }
+#p-if-only .ifonly-head { margin-bottom: -6px; }
+#p-if-only .row { position: relative; }
+#p-if-only .row::before { content: ""; position: absolute; left: 30%; right: 30%; top: calc(50% - 3px); border-top: 6px solid var(--ink); }
+#p-if-only .row > div { position: relative; display: grid; align-content: center; padding: 24px 30px 14px; border: var(--border-w) solid var(--ink); border-radius: 22px; background: #FFFFFF; font-size: 32px; line-height: 1.26; font-weight: 500; text-wrap: pretty; }
+#p-if-only .row > .cond { padding-top: 14px; background: var(--c-tint); box-shadow: 7px 7px 0 var(--c); }
+#p-if-only .promise .chip { position: absolute; left: 26px; top: -25px; padding: 8px 16px; }
+/* p-devil: the two warnings under the question */
+#p-devil .option { padding: 34px 38px 30px; gap: 20px; }
+#p-devil .option blockquote { font-size: 36px; }
+
+/* p-process: three tenses of salvation as tiles on a time arrow; the suffix carries the tense */
+#p-process .stack { gap: 30px; }
+#p-process .tenses { flex: none; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 72px; }
+#p-process .tenses > li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 22px 28px 20px; border: var(--border-w) solid var(--ink); border-radius: var(--radius-m); background: var(--c-tint, #FFFFFF); box-shadow: 8px 8px 0 var(--c, var(--ink)); }
+#p-process .tenses > li + li::before { content: "\2192"; position: absolute; left: -62px; top: 50%; transform: translateY(-50%); font: 700 48px/1 var(--font-body); color: var(--ink); }
+#p-process .tense { font: 700 var(--fs-label)/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c-ink, var(--ink-2)); }
+#p-process .tenses b { font: 800 50px/1.1 var(--font-display); letter-spacing: -.02em; }
+#p-process .tenses b i { font-style: normal; background: var(--teal); border-radius: 8px; padding: 0 .06em; }
+#p-process .tenses p { font-size: 30px; line-height: 1.28; font-weight: 500; }
+#p-process .tenses mark { padding: 0 .04em; }
+#p-process .tenses .refs { display: flex; gap: 12px; }
+#p-process .tenses .chip { margin-top: auto; }
+#p-process .cards { gap: 44px; }
+#p-process .cards .verse { padding: 22px 28px; gap: 12px; }
+#p-process .cards .verse blockquote { font-size: 30px; line-height: 1.28; }
+#p-process .note { padding: 16px 28px; font-size: 32px; }
+
+/* p-regain: olive branches make Paul's cut-off / regrafted movement visible */
+
+/* p-assurance: the primary quote is deliberately large, but must stay inside the page */
+
+#p-if-only .if { position: relative; align-self: center; justify-self: center; padding: 10px 18px; border: var(--border-w) solid var(--ink); border-radius: 999px; background: var(--teal); color: var(--ink); font: 800 26px/1 var(--font-display); }
+
+/* p-regain (redrawn): a root line, a living branch, a broken one and the same branch grafted back */
+#p-regain .stack { gap: 28px; }
+#p-regain .olive { flex: none; margin: 0; display: grid; gap: 22px; }
+#p-regain .olive svg { display: block; width: 100%; height: auto; overflow: visible; }
+#p-regain .olive .trunk, #p-regain .olive .branch { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
+#p-regain .olive .trunk { stroke-width: 26; }
+#p-regain .olive .branch { stroke-width: 16; }
+#p-regain .olive .broken { stroke: var(--ruby); stroke-dasharray: 4 26; }
+#p-regain .olive .graft { stroke: var(--teal); }
+#p-regain .olive .cut { fill: none; stroke: var(--ruby); stroke-width: 12; stroke-linecap: round; }
+#p-regain .olive .band { fill: var(--sun); stroke: var(--ink); stroke-width: 4; }
+#p-regain .olive .arrow { fill: none; stroke: var(--teal-ink); stroke-width: 7; stroke-linecap: round; }
+#p-regain .olive .tip { fill: var(--teal-ink); }
+#p-regain .olive .leaf { fill: var(--teal); stroke: var(--ink); stroke-width: 4; }
+#p-regain .olive .leaf.dead { fill: var(--ruby-tint); stroke: var(--ruby); }
+#p-regain .olive .label { font: 700 32px var(--font-body); fill: var(--ink); text-anchor: middle; }
+#p-regain .olive .mine-label { fill: var(--teal-ink); }
+#p-regain .olive .clash-label { fill: var(--ruby-ink); }
+#p-regain .olive figcaption { display: flex; gap: 16px; align-items: center; justify-content: center; }
+
+/* p-assurance: Augustine's sentence large on the left; the claim and the chapter title it answers on the right */
+#p-assurance .quote-grid { grid-template-columns: 1.25fr 1fr; gap: 64px; }
+#p-assurance .quote { padding: 150px 44px 40px; }
+#p-assurance .quote::before { left: 36px; top: 4px; font-size: 150px; color: var(--ruby); }
+#p-assurance .quote blockquote { font-size: 44px; line-height: 1.22; }
+#p-assurance .quote mark { font-weight: inherit; }
+#p-assurance .quote figcaption { font: 500 28px/1.3 var(--font-body); color: var(--ink-2); }
+#p-assurance .claims { display: grid; gap: 40px; }
+#p-assurance .claims .card { padding: 30px 36px 34px; gap: 14px; }
+#p-assurance .claims h3 { font-size: 34px; line-height: 1.22; }

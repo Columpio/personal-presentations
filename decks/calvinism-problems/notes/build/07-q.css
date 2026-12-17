@@ -1,0 +1,49 @@
+#sec-q .section-no { color: var(--sun-ink); }
+/* q-hard-verses: three large quote cards plus the question, the stack fills the slide */
+#q-hard-verses .stack { gap: 56px; }
+#q-hard-verses .cards { gap: 52px; }
+#q-hard-verses .card { padding: 48px 44px 36px; gap: 28px; }
+#q-hard-verses blockquote { font-size: 44px; line-height: 1.28; }
+#q-hard-verses .note { font-size: 40px; padding: 18px 32px; }
+
+/* q-david-census: larger versus cards plus the sun question */
+#q-david-census .stack { gap: 56px; }
+#q-david-census .versus .card { padding: 52px 48px; gap: 30px; min-height: 0; }
+#q-david-census .versus h3 { font-size: 56px; }
+#q-david-census .versus .card p:not(.side-label) { font-size: 36px; line-height: 1.3; }
+#q-david-census .tension-mark { width: 104px; height: 104px; font-size: 60px; }
+#q-david-census .note { font-size: 40px; padding: 18px 32px; }
+
+/* q-unevangelised: two readings enlarged, the author's Acts 17:26-27 verse, sources as chips */
+#q-unevangelised .stack { gap: 24px; }
+#q-unevangelised .readings { gap: 16px; }
+#q-unevangelised .readings-head, #q-unevangelised .readings .row { grid-template-columns: 1fr 520px 1fr; }
+#q-unevangelised .readings .row > * { padding: 14px 28px; font-size: 32px; }
+#q-unevangelised .readings .text { padding-top: 28px; font-size: 30px; }
+#q-unevangelised .verse { padding: 20px 36px; gap: 16px; }
+#q-unevangelised .verse blockquote { font-size: 36px; }
+#q-unevangelised .verse figcaption { margin-top: 8px; }
+#q-unevangelised .src-chips { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+#q-unevangelised mark { white-space: nowrap; }
+
+/* q-infants: Dort I.17 against a discussion question, two large cards */
+#q-infants .cards { gap: 56px; }
+#q-infants .card { justify-content: center; padding: 40px 48px; gap: 22px; }
+#q-infants .card h3 { font-size: 40px; line-height: 1.18; }
+#q-infants .card p:not(.side-label) { font-size: 30px; line-height: 1.32; }
+#q-infants .src-chips { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+
+/* sources: a large two-column dl fills the slide, no internal production notes */
+#sources .credits { flex: 1; align-content: center; gap: 56px 96px; font-size: 40px; line-height: 1.28; }
+#sources .credits > div { padding: 28px 0; border-top: var(--border-w) solid var(--ink); }
+#sources .credits dt { font-size: 28px; margin-bottom: 16px; color: var(--ink); }
+
+/* q-eternal: a three-box causal chain, 1 Tim 6:16 as a verse chip, the question below */
+#q-eternal .stack { gap: 44px; }
+#q-eternal .forkflow text { font-size: 36px; }
+#q-eternal .forkflow .lbl { font-size: 28px; letter-spacing: .08em; }
+#q-eternal .verse-chip { display: flex; align-items: center; justify-content: center; gap: 32px; margin: 0; padding: 26px 36px; border: var(--border-w) solid var(--ink); border-radius: 24px; background: #FFFFFF; box-shadow: 8px 8px 0 var(--ink); font-size: 42px; font-weight: 600; }
+#q-eternal .verse-chip .chip { align-self: center; flex: none; }
+#q-eternal .note { display: flex; align-items: center; gap: 24px; font-size: 36px; }
+#q-eternal .note .chip { flex: none; align-self: center; }
+#q-eternal .note .chip.ref { margin-left: auto; }

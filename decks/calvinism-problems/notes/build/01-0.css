@@ -1,0 +1,37 @@
+/* sec-0: bright teal on the teal tint fails the 3:1 contrast check, so the big letter takes the text-safe teal */
+#sec-0 .section-no { color: var(--teal-ink); }
+
+/* three-schemes: four equal God-over-man schemes, one per card and two in the middle card (man and Adam) */
+#three-schemes .stack { gap: 40px; }
+#three-schemes .cards { grid-template-columns: 1fr 1.7fr 1fr; gap: 44px; }
+#three-schemes .card { padding: 28px 30px 30px; gap: 16px; }
+#three-schemes .forkflow svg { width: 320px; }
+#three-schemes .wide .forkflow svg { width: 660px; }
+#three-schemes .cap { font-size: 30px; line-height: 1.22; font-weight: 500; text-wrap: balance; }
+#three-schemes .cap b { font-weight: 700; color: var(--c-ink); }
+
+/* common-ground: 2x2 cards with the icon to the left, and a handshake seal where the four cards meet */
+#common-ground .cards { position: relative; gap: 104px; grid-auto-rows: 1fr; }
+#common-ground .card { display: grid; grid-template-columns: 92px 1fr; gap: 14px 32px; align-content: center; min-height: 270px; padding: 36px 44px; }
+#common-ground .card > svg.icon { grid-row: 1 / span 2; align-self: center; }
+#common-ground .card h3 { align-self: end; font-size: 36px; }
+#common-ground .card p { font-size: 34px; line-height: 1.26; text-wrap: pretty; }
+#common-ground .seal { position: absolute; left: 50%; top: 50%; width: 104px; height: 104px; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 50%; background: var(--ink); }
+#common-ground .seal svg { width: 60px; height: 60px; fill: none; stroke: #FFFFFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* order-of-salvation: the diagram and the question share the free height */
+#order-of-salvation .stack { gap: 30px; }
+
+#three-schemes .note .chip, #order-of-salvation .note .chip { vertical-align: middle; margin-right: 14px; }
+
+/* four-graces: four cards in a row with the human choice between the second and the third */
+#four-graces .graces { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr) 264px minmax(0, 1fr) 30px minmax(0, 1fr); gap: 12px; align-items: stretch; align-content: center; }
+#four-graces .card { min-height: 400px; padding: 30px 26px; gap: 18px; align-content: start; }
+#four-graces .card > svg.icon { width: 92px; height: 92px; padding: 20px; border-radius: 24px; border: var(--border-w) solid var(--ink); background: var(--c-tint, var(--paper-2)); color: var(--c-ink, var(--ink)); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#four-graces .card h3 { font-size: 26px; }
+#four-graces .card p { font-size: 29px; line-height: 1.26; text-wrap: pretty; }
+#four-graces .step { align-self: center; font-size: 40px; font-weight: 700; text-align: center; color: var(--ink); }
+#four-graces .choice { align-self: center; display: grid; justify-items: center; gap: 10px; margin: 0 10px; padding: 34px 16px 38px; border: var(--border-w) solid var(--ink); border-radius: 60px; background: var(--c-tint); text-align: center; box-shadow: 0 9px 0 var(--c); }
+#four-graces .choice svg { width: 64px; height: 64px; padding: 12px; border-radius: 50%; border: var(--border-w) solid var(--ink); background: #FFFFFF; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#four-graces .choice b { font: 700 26px/1.15 var(--font-display); color: var(--ink); }
+#four-graces .choice span { font-size: 26px; line-height: 1.2; color: var(--ink); text-wrap: balance; }

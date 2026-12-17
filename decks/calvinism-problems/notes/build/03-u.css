@@ -1,0 +1,61 @@
+/* u-foreknowledge: Peter's greeting with the Greek phrase beside it; under them Paul's chain, which starts from the same word */
+#u-foreknowledge .stack { gap: 44px; }
+#u-foreknowledge .peter { display: grid; grid-template-columns: 1fr 520px; gap: 52px; align-items: stretch; }
+#u-foreknowledge .verse.big { padding: 40px 48px; gap: 28px; }
+#u-foreknowledge .greek { display: grid; grid-template-columns: 84px 1fr; gap: 12px 24px; align-content: center; padding: 34px 38px; background: var(--c-tint); }
+#u-foreknowledge .greek svg.icon { width: 84px; height: 84px; padding: 18px; border: var(--border-w) solid var(--ink); border-radius: 22px; background: #FFFFFF; color: var(--c-ink); }
+#u-foreknowledge .greek .side-label { align-self: center; }
+#u-foreknowledge .greek .word { grid-column: 1 / -1; margin-top: 10px; font: 700 54px/1.1 var(--font-body); color: var(--c-ink); white-space: nowrap; }
+#u-foreknowledge .greek p:last-child { grid-column: 1 / -1; font-size: 34px; line-height: 1.25; font-weight: 600; }
+#u-foreknowledge .paul { padding: 30px 44px 36px; gap: 26px; }
+#u-foreknowledge .lineup { display: flex; align-items: center; gap: 22px; font-size: 36px; line-height: 1.3; font-weight: 500; }
+#u-foreknowledge .lineup .chip { align-self: center; flex: none; }
+#u-foreknowledge .chain { flex-wrap: nowrap; gap: 60px; }
+#u-foreknowledge .chain > li { flex: 1 1 auto; padding: 16px 20px; text-align: center; font-size: 36px; font-weight: 700; box-shadow: 5px 5px 0 var(--c, var(--ink)); }
+
+/* u-foreknow-covenant: each lane defines the same word ("word = meaning" on a tinted plate), then its ground */
+#u-foreknow-covenant .lanes { grid-template-columns: 1fr 76px 1.1fr 76px 1fr; }
+#u-foreknow-covenant .lane { min-height: 560px; padding: 36px 36px; gap: 28px; }
+#u-foreknow-covenant .eq { display: flex; flex-direction: column; gap: 10px; padding: 26px 24px; border: var(--border-w) solid var(--ink); border-radius: 20px; background: var(--c-tint); font: 800 33px/1.14 var(--font-display); letter-spacing: -.02em; }
+#u-foreknow-covenant .eq .nw { white-space: nowrap; }
+#u-foreknow-covenant .eq b { font-weight: 800; }
+#u-foreknow-covenant .eq span { color: var(--c-ink); }
+/* Greek is set in the body face: the display face has no Greek */
+#u-foreknow-covenant .eq b[lang="el"] { font: 700 52px/1 var(--font-body); letter-spacing: 0; }
+#u-foreknow-covenant .lane > p:not(.eq) { font-size: 34px; line-height: 1.32; text-wrap: pretty; }
+#u-foreknow-covenant .lane .said { font-size: 44px; line-height: 1.24; font-weight: 600; }
+#u-foreknow-covenant .lane .refs { margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* u-offered-choice: each verse card is headed by its verb (icon + the word asked of the human) */
+#u-offered-choice .stack { gap: 44px; }
+#u-offered-choice .cards { gap: 44px; }
+#u-offered-choice .verse { display: grid; grid-template-columns: 92px 1fr; grid-template-rows: auto 1fr auto; gap: 26px 28px; padding: 36px 38px 32px; }
+#u-offered-choice .verse h3 { align-self: center; font-size: 46px; }
+#u-offered-choice .verse blockquote, #u-offered-choice .verse figcaption { grid-column: 1 / -1; }
+#u-offered-choice .verse blockquote { font-size: 34px; }
+#u-offered-choice .verse figcaption { align-self: end; margin-top: 0; }
+/* ink underline = what God does first, teal = the verb asked of the human */
+#u-offered-choice mark:not(.mine) { --c: var(--ink); --c-tint: var(--paper-2); }
+
+/* u-god-opens: the chain as two header pills, under them the words of three texts */
+#u-god-opens .stack { gap: 32px; }
+#u-god-opens .hd text { font: 800 36px var(--font-display); letter-spacing: -.02em; }
+#u-god-opens .qt { font-size: 34px; font-weight: 500; }
+#u-god-opens .key { font-weight: 800; }
+#u-god-opens .mine .key { fill: var(--teal-ink); }
+#u-god-opens .ref rect { fill: #FFFFFF; stroke: var(--ink); stroke-width: 3; }
+#u-god-opens .ref text { font: 700 26px var(--font-body); letter-spacing: .02em; }
+#u-god-opens .note { display: flex; align-items: center; gap: 20px; font-size: 36px; font-weight: 600; }
+#u-god-opens .note .chip { align-self: center; flex: none; }
+
+/* u-calvinist-1..3: a wider verse column (the proof text keeps the words Calvinism relies on) and larger side text */
+:is(#u-calvinist-1, #u-calvinist-2, #u-calvinist-3) { gap: 40px; }
+:is(#u-calvinist-1, #u-calvinist-2, #u-calvinist-3) :is(.readings-head, .row) { grid-template-columns: 1fr 540px 1fr; gap: 0 36px; }
+:is(#u-calvinist-1, #u-calvinist-2, #u-calvinist-3) .row > p { padding: 14px 28px; font-size: 30px; line-height: 1.26; }
+#u-calvinist-1 { gap: 16px; }
+#u-calvinist-1 .readings { gap: 18px; }
+/* u-calvinist-2: the author's reply quotes the context, so that cell opens with the verse */
+#u-calvinist-2 .readings { gap: 28px; }
+#u-calvinist-2 .row > p { padding: 20px 28px; }
+#u-calvinist-2 .ctx { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; font-weight: 600; }
+#u-calvinist-2 .ctx .chip { align-self: center; flex: none; padding: 8px 14px; }

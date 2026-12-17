@@ -1,4 +1,25 @@
 {
   "version": 1,
-  "decks": []
+  "decks": [
+    {
+      "slug": "calvinism-problems",
+      "title": "О проблемах кальвинизма",
+      "description": "Пять пунктов TULIP против текстов Писания: где кальвинистское прочтение даёт сбой и какая модель избрания, благодати и выбора читает эти тексты без натяжек.",
+      "lang": "ru",
+      "date": "2026-03-02",
+      "mode": "discussion",
+      "status": "published",
+      "tags": [
+        "theology",
+        "calvinism",
+        "tulip",
+        "predestination"
+      ],
+      "audience": "Богословски подготовленные протестанты, знакомые с реформатским учением",
+      "duration_min": null,
+      "slides": 50,
+      "url": "decks/calvinism-problems/",
+      "preview": "decks/calvinism-problems/preview.png"
+    }
+  ]
 }

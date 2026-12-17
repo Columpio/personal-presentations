@@ -1,0 +1,33 @@
+/* i-resist: the two halves of Mt 23:37 as the contradiction panel, three more texts below */
+#i-resist .stack { gap: 44px; }
+#i-resist .versus .card { min-height: 0; justify-content: center; gap: 20px; padding: 32px 38px; }
+#i-resist .versus blockquote { margin: 0; font-size: 42px; line-height: 1.26; font-weight: 600; text-wrap: pretty; }
+#i-resist .versus .card.mine blockquote { font-size: 50px; }
+#i-resist .tension-mark { width: 104px; height: 104px; font-size: 60px; }
+#i-resist .cards { gap: 40px; }
+#i-resist .cards .card { display: grid; grid-template-columns: 76px 1fr; gap: 14px 24px; align-content: center; padding: 26px 30px; }
+#i-resist .cards .card > svg.icon { grid-row: span 2; width: 76px; height: 76px; padding: 16px; border-radius: 20px; }
+#i-resist .cards blockquote { font-size: 32px; line-height: 1.3; }
+#i-resist mark { white-space: nowrap; }
+
+/* i-calling: the funnel (Mt 22:14, Rom 1:18-19) on the left, Peter in Mt 16:17 and 16:23 on the right */
+#i-calling .calling { flex: 1; min-height: 0; display: grid; grid-template-columns: 760px 1fr; gap: 72px; align-items: center; padding-bottom: 12px; }
+#i-calling .forkflow svg { width: 760px; }
+#i-calling .forkflow .box, #i-calling .forkflow .sh { stroke-linejoin: round; }
+#i-calling .forkflow .sh { stroke: var(--c, var(--ink)); stroke-width: 3; }
+#i-calling .big { font: 800 38px var(--font-body); }
+#i-calling .forkflow .lbl { font-size: 28px; }
+#i-calling .peter { display: flex; flex-direction: column; gap: 14px; }
+#i-calling .peter .card { padding: 26px 32px; gap: 16px; }
+#i-calling .then { display: flex; align-items: center; gap: 14px; padding-left: 32px; font: 700 var(--fs-label)/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+#i-calling .then svg { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#i-calling .note { margin-top: 14px; font-size: 34px; }
+#i-calling mark { white-space: nowrap; }
+
+/* i-calvinist: three rows of Jn 6:37-45, larger than the default readings because there are only three */
+#i-calvinist .readings { gap: 20px; }
+#i-calvinist .readings-head, #i-calvinist .readings .row { grid-template-columns: 1fr 560px 1fr; }
+#i-calvinist .readings .row > * { padding: 12px 30px; font-size: 32px; }
+#i-calvinist .readings .text { padding-top: 26px; font-size: 30px; gap: 4px; }
+#i-calvinist .readings .text q { display: block; }
+#i-calvinist mark { white-space: nowrap; }
