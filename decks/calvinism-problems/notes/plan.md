@@ -36,6 +36,7 @@ Legend: `ODP n` = slide n of the original ODP; `B(x)` = Bavinck notes item (a) o
 | 21 | `u-choose-not-to-choose` | «Я выбираю не выбирать» — это тоже выбор | ODP 15: Satan's "choose yourself" vs "I choose to be dependent on God" | Two-column contrast; the word «выбираю» highlighted in both | — |
 | **L** | | **Limited atonement** | | | |
 | 22 | `l-whole-world` | Христос — умилостивление за грехи всего мира | ODP 17: 1 Ин 2:2, 1 Тим 4:10, 2 Кор 5:19, 1 Тим 2:4 | Four cards, «всего мира / всех человеков / мир / все люди» highlighted | — |
+| 22a | `l-colossians-all` | Одно «всё» объединяет масштаб творения и масштаб крестного примирения | CHAT: Кол 1:16,20 (RST+); одно и то же τὰ πάνта объединяет ветхозаветное миротворение и крестное примирение | Two verse cards joined by the shared Greek phrase | — |
 | 23 | `l-calvinist` | «Своих», «церковь», «нас» — не значит «только их» | ODP 18: Мф 1:21, Еф 5:25, Рим 4:25, Ин 17:19, Откр 5:9 → sufficient for all, effective for the elect | Two-layer diagram: жертва за всех (outer ring) / действенна для избранных (inner ring) | — |
 | 24 | `l-all-rise` | Как в Адаме все умирают, так во Христе все оживут | ODP 18: 1 Кор 15:22-23, Откр 20:13 | Timeline: Христос → Христовы → все остальные (суд) | — |
 | 25 | `l-failure` | «Не все спаслись — значит, крест провалился»? | ODP 18 | Big question with the author's reply (fall = also "God's loss"; robots) | Тогда грехопадение — тоже провал Бога? |

@@ -848,6 +848,19 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
 #l-whole-world .verse blockquote { font-size: 38px; }
 #l-whole-world mark { white-space: nowrap; }
 
+/* l-colossians-all: the creation and reconciliation texts share one Greek phrase at the centre */
+#l-colossians-all .cosmos { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 260px 1fr; align-items: stretch; }
+#l-colossians-all .verse { justify-content: center; padding: 34px 40px; gap: 24px; }
+#l-colossians-all .verse blockquote { font-size: 34px; line-height: 1.32; }
+#l-colossians-all .verse figcaption { margin-top: 8px; }
+#l-colossians-all .bridge { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
+#l-colossians-all .bridge::before { content: ""; position: absolute; left: -12px; right: -12px; top: 50%; border-top: 5px solid var(--ink); }
+#l-colossians-all .bridge > * { position: relative; }
+#l-colossians-all .bridge .same { padding: 10px 8px; background: var(--paper); font: 700 var(--fs-label)/1.25 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+#l-colossians-all .bridge .word { padding: 24px 12px; border: var(--border-w) solid var(--ink); border-radius: 22px; background: var(--teal-tint); box-shadow: 7px 7px 0 var(--teal); font: 700 48px/1.1 var(--font-body); color: var(--teal-ink); white-space: nowrap; }
+#l-colossians-all .bridge .gloss { padding: 8px 14px; background: var(--paper); font-size: 32px; line-height: 1.2; font-weight: 700; }
+#l-colossians-all mark { white-space: nowrap; }
+
 /* l-calvinist: two nested circles (the author's reading) and the five Calvinist texts pointing at the inner one */
 #l-calvinist .stack { gap: 36px; }
 #l-calvinist .ring { font: 800 34px var(--font-body); }
@@ -2199,6 +2212,30 @@ svg.icon { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v6"/><path d="M16 17a4 4 0 0 0-8 0"/><path d="m19.07 9.93-1.41 1.41"/><path d="M2 17h2"/><path d="M20 17h2"/><path d="M22 21H2"/><path d="m4.93 9.93 1.41 1.41"/><path d="m9 6 3-3 3 3"/></svg>
       <blockquote><q>Который хочет, чтобы <mark class="mine">все люди</mark> спаслись и достигли познания истины</q></blockquote>
       <figcaption><span class="chip ref">1&nbsp;Тим&nbsp;2:4</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" id="l-colossians-all">
+  <div class="head">
+    <p class="eyebrow mine" lang="en">L · Limited atonement</p>
+    <h2>Одно «всё» объединяет масштаб творения и масштаб крестного примирения</h2>
+  </div>
+  <div class="cosmos visual mine">
+    <figure class="verse card mine">
+      <p class="side-label">Ветхозаветное миротворение</p>
+      <blockquote><q>ибо Им создано <mark class="mine">все</mark>, что на небесах и что на земле, видимое и невидимое: престолы ли, господства ли, начальства ли, власти ли, — <mark class="mine">все</mark> Им и для Него создано</q></blockquote>
+      <figcaption><span class="chip ref">Кол&nbsp;1:16 · RST+</span></figcaption>
+    </figure>
+    <div class="bridge" aria-label="В обоих стихах одно и то же греческое выражение τὰ πάντα — всё">
+      <span class="same">одно и то же<br>выражение</span>
+      <b class="word" lang="el">τὰ πάντα</b>
+      <span class="gloss">«всё»</span>
+    </div>
+    <figure class="verse card mine">
+      <p class="side-label">Крестное примирение</p>
+      <blockquote><q>…и чтобы посредством Его примирить с Собою <mark class="mine">все</mark>, умиротворив через Него, Кровию креста Его, <mark class="mine">и земное и небесное</mark></q></blockquote>
+      <figcaption><span class="chip ref">Кол&nbsp;1:20 · RST+</span></figcaption>
     </figure>
   </div>
 </section>
